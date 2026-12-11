@@ -370,6 +370,7 @@ a{color:inherit}
 .tabs.off .ind{opacity:0}
 .cv{background:#fff;color:#1f2328;max-width:820px;margin:0 auto;padding:56px 60px;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.55);font:400 13.5px/1.55 "Google Sans",Anuphan,system-ui,sans-serif;animation:up .45s ease-out both}
 .cv *{color:inherit}
+.cvh{display:flex;align-items:center;gap:24px}.cvi{min-width:0}.cvp{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #ddf4ff;box-shadow:0 0 0 1px #d1d9e0}
 .cv h1{font-size:32px;line-height:1.1;margin:0;color:#1f2328}
 .cv .ttl{font-size:15px;color:#0969da;font-weight:500;margin:6px 0 0}
 .cv .ct{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;color:#59636e;font-size:12.5px}
@@ -382,7 +383,7 @@ a{color:inherit}
 .cv .job{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:8px}.cv .job b{font-weight:600;color:#1f2328}.cv .job span{color:#59636e;white-space:nowrap;font-size:12.5px}
 .cv .cvs{color:#59636e;font-size:12.5px;margin:2px 0 6px}
 .cv .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-@media(max-width:700px){.cv{padding:28px 22px;font-size:13px}.cv h1{font-size:26px}.cv ul.two,.cv .cols{grid-template-columns:1fr}.cv .job{flex-wrap:wrap}}
+@media(max-width:700px){.cv{padding:28px 22px;font-size:13px}.cv h1{font-size:26px}.cvh{flex-direction:column;align-items:flex-start;gap:14px}.cvp{width:76px;height:76px}.cv ul.two,.cv .cols{grid-template-columns:1fr}.cv .job{flex-wrap:wrap}}
 @media print{
  @page{size:A4;margin:13mm 14mm}
  :root{color-scheme:light!important}html,body{background:#fff!important}
@@ -395,11 +396,11 @@ a{color:inherit}
 </style>
 <div id="v-resume" hidden><section class="sec"><div class="wrap cw">
 <div class="cvbar"><a class="csb" id="cvback" href="#about">← <span data-i="cv_back">Back</span></a>
-<div class="cvact"><a class="bt a" href="Siripim-Mordu-Resume.pdf" download="Siripim-Mordu-Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i="cv_dl">Download PDF</span></a><button class="bt" type="button" id="cvpr"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V4h10v4M7 17H5a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h14a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-2M7 14h10v6H7z"/></svg><span data-i="cv_pr">Print</span></button></div></div>
+<div class="cvact"><a class="bt a" href="Siripim-Mordu-Resume.pdf" download="Siripim-Mordu-Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i="cv_dl">Download PDF</span></a></div></div>
 <p class="cvnote" data-i="cv_note">A4 PDF in English, ready to attach to an application.</p>
 <article class="cv" lang="en" aria-label="Résumé">
-<header class="cvh"><h1>Siripim Mordu</h1><p class="ttl">UX/UI Designer · Enterprise web and mobile systems · Design systems</p>
-<p class="ct"><span>Chiang Mai, Thailand · Open to 100% remote</span><a href="tel:+66934423593">093-442-3593</a><a href="mailto:siripim.morduu@gmail.com">siripim.morduu@gmail.com</a><a href="https://siripimm.github.io/siripim.github.io/">siripimm.github.io/siripim.github.io</a></p></header>
+<header class="cvh"><img class="cvp" src="avatar.jpg" alt="Siripim Mordu" width="96" height="96"><div class="cvi"><h1>Siripim Mordu</h1><p class="ttl">UX/UI Designer · Enterprise web and mobile systems · Design systems</p>
+<p class="ct"><span>Chiang Mai, Thailand · Open to 100% remote</span><a href="tel:+66934423593">093-442-3593</a><a href="mailto:siripim.morduu@gmail.com">siripim.morduu@gmail.com</a><a href="https://siripimm.github.io/siripim.github.io/">siripimm.github.io/siripim.github.io</a></p></div></header>
 <section><h2>Summary</h2>
 <p>UX/UI Designer with 4 years of experience designing complex business systems: an accounting ERP, dealer management systems for Mitsubishi Motors and Hino truck dealers, an HRIS and company portals. Sole designer on 15+ web, mobile and tablet products for companies in the Saha Pathanapibul Group and their clients.</p>
 <p>I take each product from requirements to release: analyse requirements with SA and BC teams or clients, map flows, wireframe, build the design system, prototype in Figma and hand off to developers. A Computer Science background lets me write front-end code (HTML, SCSS, Angular) alongside the dev team. ISO/IEC 29110 certified, and I use AI tools (Figma Make, ChatGPT, Claude) to prototype and iterate faster.</p></section>
@@ -526,7 +527,7 @@ const M={
 
 // Thai text for every element marked data-i; English is read from the page itself
 const TH={
- t_about:'ประวัติและประสบการณ์',t_proj:'ผลงาน',b_contact:'ติดต่อ',b_resume:'เรซูเม่',cv_back:'กลับ',cv_dl:'ดาวน์โหลด PDF',cv_pr:'พิมพ์',cv_note:'ไฟล์ PDF ขนาด A4 ภาษาอังกฤษ พร้อมแนบตอนสมัครงาน',b_see:'ดูผลงาน',
+ t_about:'ประวัติและประสบการณ์',t_proj:'ผลงาน',b_contact:'ติดต่อ',b_resume:'เรซูเม่',cv_back:'กลับ',cv_dl:'ดาวน์โหลด PDF',cv_note:'ไฟล์ PDF ขนาด A4 ภาษาอังกฤษ พร้อมแนบตอนสมัครงาน',b_see:'ดูผลงาน',
  p_lb:'โปรไฟล์ · เชียงใหม่',
  p_h1:'ออกแบบระบบธุรกิจที่ซับซ้อน ให้<span class="rot" id="rot">ใช้งานง่าย</span>',
  p_in:'UX/UI Designer ผู้ออกแบบซอฟต์แวร์องค์กร ทั้งระบบบัญชี ERP, ระบบบริหารดีลเลอร์ของ Mitsubishi Motors, ระบบ HRIS และพอร์ทัลของบริษัท ดูแลทุกโปรดักต์ตั้งแต่วิเคราะห์ Requirement จนส่งมอบงานให้ทีมพัฒนา และเขียนโค้ด Front-end ร่วมกับทีมได้ด้วย',
@@ -757,7 +758,6 @@ $('lv').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)o
 lbx.addEventListener('click',e=>{if(e.target===lbx)lbx.close()});
 $('lp').addEventListener('click',()=>openZ(zid,zj-1));$('lnx').addEventListener('click',()=>openZ(zid,zj+1));
 lbx.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openZ(zid,zj-1);if(e.key==='ArrowRight')openZ(zid,zj+1)});
-$('cvpr').addEventListener('click',()=>print());
 // Résumé download: hosts like GitHub Pages use the plain link. Inside the Claude artifact viewer, plain downloads are blocked,
 // so the platform's downloads capability saves the PDF; if that is unavailable the link opens the PDF in a new tab instead.
 (async()=>{const a=document.querySelector('.cvact a[download]');if(!a||!window.claude||typeof claude.use!=='function')return;
