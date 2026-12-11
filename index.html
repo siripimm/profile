@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Siripim Mordu portfolio</title>
+<meta name="claude:search" content="A dark, minimal bilingual portfolio and résumé website for a UX/UI designer of business software, switchable between English and Thai. One tab holds a profile card with a round portrait, animated stats, skills, services, a work-experience timeline, education and contact; a Projects tab holds filterable numbered project cards with illustrated product screens, tilt on hover; each card opens a case-study page with project details, challenges, process, modules, design decisions, screens and outcome, and an image viewer. It also lists certificates, a university and internship timeline, and student work with links. Dark warm-grey background, slightly lighter grey cards, cream text and buttons with navy labels, sage secondary text and a brown accent. Also called a personal portfolio, CV website or designer homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@100..700&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+<style>
+/* VOICE professional and calm, like a well-kept studio CV, with small moments of play
+   IDEA the user's chosen reference: dark profile card, stats strip, timeline and case-study cards
+   PICTURE round portrait in the profile card; illustrated product screens on every project card
+   COLOUR dark grey ground (the user found cream and navy grounds too strong); navy #0A2947 kept quiet: chips, icon tiles, active tab, screenshot stages, the hero halo and the contact card's corner; cream text and buttons with navy labels, sage secondary text, brown accent (a lighter brown for accent text so it reads on grey)
+   TYPE Google Sans for the English page, Anuphan first on the Thai page (Google Sans also has Thai glyphs, so the order decides), as the user chose
+   LAYOUT laptop: portrait column beside headline in one card, stats strip beneath; phone: portrait, headline, stats in two rows */
+:root{color-scheme:dark;--bg:#1E1F21;--cd:#27292C;--c2:#0A2947;--nv:#0A2947;--ln:#3A3D42;--lh:#565A60;--ink:#F3E4C9;--mu:#D3D4C0;--m2:#A4A79D;--ac:#C9986C;--br:#8B5E3C;--acb:#F3E4C9;--ach:#FFF2DC;--on:#0A2947;--sg:rgba(211,212,192,.12);--ok:#D3D4C0;--th:#1B2734;--nav:rgba(30,31,33,.88);--nav2:rgba(30,31,33,.97);--nsh:rgba(0,0,0,.6);--gl1:rgba(10,41,71,.9);--gl2:rgba(139,94,60,.07);--bxg:rgba(211,212,192,.06);--shb:rgba(211,212,192,.12);--shs:rgba(0,0,0,.45);--scr:rgba(0,0,0,.78)}
+:root{--ff:"Google Sans",Anuphan,system-ui,sans-serif}:root:lang(th){--ff:Anuphan,"Google Sans",system-ui,sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--ff);overflow-x:clip}
+h1,h2,h3,h4{font-weight:600;line-height:1.15;letter-spacing:-.02em;margin:0;text-wrap:balance}
+:lang(th) h1,:lang(th) h2,:lang(th) h3{line-height:1.35;letter-spacing:0}:lang(th) body{line-height:1.7}
+a{color:inherit}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.sec{padding-block:clamp(28px,4vw,48px)}
+.lb,.lb2{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--m2);margin:0 0 18px;font-weight:500}.lb2{margin-bottom:8px}:lang(th) .lb,:lang(th) .lb2{letter-spacing:.02em}
+.box{background:var(--cd);border:1px solid var(--ln);border-radius:16px;transition:border-color .25s}
+@media(hover:hover){.box{background-image:radial-gradient(460px circle at var(--mx,-600px) var(--my,-600px),var(--bxg),transparent 60%)}.box:hover{border-color:var(--lh)}}
+.bt{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--ln);background:var(--cd);color:var(--ink);font:500 15px var(--ff);text-decoration:none;cursor:pointer;white-space:nowrap;transition:background .2s,border-color .2s,transform .15s}
+.bt:hover{border-color:var(--m2)}.bt:active{transform:scale(.97)}.bt.a{background:var(--acb);border-color:var(--acb);color:var(--on)}.bt.a:hover{background:var(--ach);border-color:var(--ach)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.tags span{font-size:13px;padding:5px 11px;border-radius:999px;background:var(--c2);border:1px solid var(--ln);color:var(--mu);white-space:nowrap}
+:focus-visible{outline:2px solid var(--ac);outline-offset:2px}[hidden]{display:none!important}
+@keyframes up{from{opacity:0;transform:translateY(12px)}}
+.rv{opacity:0;transform:translateY(26px) scale(.985);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1),border-color .25s;transition-delay:calc(var(--i,0)*90ms),calc(var(--i,0)*90ms),0s}
+.rv.in{opacity:1;transform:none}
+.lb.rv::after{content:"";display:inline-block;vertical-align:middle;width:0;height:1px;margin-left:12px;background:var(--ac);transition:width .9s .25s cubic-bezier(.2,.7,.2,1)}
+.lb.rv.in::after{width:56px}@keyframes ping{to{transform:scale(3.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<style>
+.nav{position:sticky;top:0;z-index:10;background:var(--nav);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+.nav{transition:box-shadow .3s,background .3s}.nav.sc{box-shadow:0 10px 30px -14px var(--nsh);background:var(--nav2)}
+.nav .wrap{display:flex;align-items:center;gap:14px;min-height:66px;transition:min-height .3s}.nav.sc .wrap{min-height:56px}
+.me{font-weight:600;font-size:15px;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;white-space:nowrap;margin-right:auto}
+.seg{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:var(--bg);border:1px solid var(--ln)}
+.seg .ind{position:absolute;top:4px;bottom:4px;left:4px;width:0;border-radius:999px;background:var(--nv);transition:left .35s cubic-bezier(.3,.7,.2,1),width .35s cubic-bezier(.3,.7,.2,1)}
+.seg a,.seg button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;min-height:38px;padding:0 16px;border:0;border-radius:999px;background:none;text-decoration:none;color:var(--mu);font:500 14px var(--ff);white-space:nowrap;cursor:pointer;transition:color .25s}
+.seg [aria-current=page],.seg [aria-pressed=true]{color:var(--ink)}
+.tabs{margin-right:auto}
+.lang button{min-width:40px;padding:0 10px;font-weight:600;font-size:13px}.lang .ind{background:var(--acb)}.lang [aria-pressed=true]{color:var(--on)}
+.prog{position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ac);transform-origin:left;transform:scaleX(var(--p,0))}
+@media(max-width:820px){.nav .wrap{flex-wrap:wrap;padding-block:10px;gap:10px}.tabs{order:3;width:100%;margin:0}.tabs a{flex:1}.nav .bt{min-height:40px}}
+@media(max-width:420px){.me{font-size:13px;letter-spacing:.06em}.nav .bt{padding:0 13px;font-size:14px}.lang button{min-width:36px;padding:0 8px}}
+</style>
+<header class="nav"><div class="wrap"><a class="me" href="#about">Siripim Mordu</a>
+<nav class="seg tabs" aria-label="Pages"><i class="ind" aria-hidden="true"></i><a href="#about" data-v="about" aria-current="page" data-i="t_about">About &amp; Experience</a><a href="#projects" data-v="projects" data-i="t_proj">Projects</a></nav>
+<div class="seg lang" role="group" aria-label="Language"><i class="ind" aria-hidden="true"></i><button data-l="en" aria-pressed="true">EN</button><button data-l="th" aria-pressed="false">TH</button></div>
+<a class="bt a" href="#contact" data-i="b_contact">Contact me</a></div><i class="prog" id="prog" aria-hidden="true"></i></header>
+
+<main>
+<div id="v-about">
+<style>
+.hero{position:relative;isolation:isolate}
+.glow{position:absolute;z-index:-1;left:50%;top:-180px;width:min(900px,140vw);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--gl1),var(--gl2) 55%,transparent);transform:translate(-50%,calc(var(--sy,0)*.35px)) scale(calc(1 + var(--sy,0)*.0004));pointer-events:none}
+.avw{translate:0 calc(var(--sy,0)*-.06px)}
+.pf{display:grid;grid-template-columns:230px minmax(0,1fr);gap:clamp(24px,4vw,56px);padding:clamp(24px,4vw,48px)}
+.pc1{display:flex;flex-direction:column;align-items:center;text-align:center}
+.avw{position:relative;width:168px;height:168px;border-radius:50%;padding:3px;background:conic-gradient(from var(--a,0deg),var(--ac),var(--br),var(--cd) 55%,var(--ac));animation:spin 8s linear infinite}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes spin{to{--a:360deg}}
+.av{display:block;width:100%;height:100%;border-radius:50%;object-fit:cover;border:4px solid var(--cd);transition:transform .4s}
+.avw:hover .av{transform:scale(1.04)}
+.nm{font-size:20px;margin-top:16px}
+.ti{color:var(--mu);margin:4px 0 0;font-size:15px}
+.ql{list-style:none;padding:0;margin:16px 0 0;width:100%;display:grid;gap:8px}
+.ql a{display:block;padding:10px 14px;border:1px solid var(--ln);border-radius:10px;font-size:14px;color:var(--mu);text-decoration:none;overflow-wrap:anywhere}
+.pf h1{font-size:clamp(30px,3.6vw,44px)}.pf h1 span{color:var(--ac)}
+.rot{display:inline-block}.rot.sw{animation:sw .6s ease-in-out}
+@keyframes sw{45%{opacity:0;transform:translateY(-.25em)}55%{opacity:0;transform:translateY(.25em)}}
+.in1{color:var(--mu);margin:18px 0 0;max-width:64ch}
+.pf blockquote{margin:22px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--ac);color:var(--mu);font-style:italic;max-width:64ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
+.ow{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--lh);background:var(--sg);color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap}
+.ow i{position:relative;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.ow i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 1.8s ease-out infinite}
+.sts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;overflow:hidden}
+.sts div{padding:24px clamp(16px,2.4vw,28px);border-left:1px solid var(--ln)}.sts div:first-child{border-left:0}
+.sts b{display:block;font-size:clamp(28px,3vw,36px);font-weight:600;color:var(--ac);letter-spacing:-.02em;line-height:1.1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sts span[data-i]{display:block;color:var(--m2);font-size:14px;margin-top:6px;line-height:1.4}
+.sts b span[data-i]{display:inline;color:inherit;font-size:inherit;margin:0}
+#v-about>section:first-child .pf,#v-about>section:first-child .sts{animation:up .6s ease-out both}#v-about>section:first-child .sts{animation-delay:.12s}
+@media(max-width:760px){.pf{grid-template-columns:1fr}.sts{grid-template-columns:repeat(2,minmax(0,1fr))}.sts div:nth-child(3){border-left:0}.sts div:nth-child(n+3){border-top:1px solid var(--ln)}}
+</style>
+<section class="sec hero" style="padding-top:clamp(24px,4vw,48px)"><i class="glow" aria-hidden="true"></i><div class="wrap">
+<div class="box pf">
+<div class="pc1"><div class="avw"><img class="av" src="avatar.jpg" alt="Siripim Mordu" width="168" height="168"></div><h2 class="nm">Siripim Mordu</h2><p class="ti">UX/UI Designer</p><ul class="ql" id="ql"></ul></div>
+<div>
+<p class="lb" data-i="p_lb">Profile · Chiang Mai, Thailand</p>
+<h1 data-i="p_h1">Making complex business systems <span class="rot" id="rot">simple to use</span>.</h1>
+<p class="in1" data-i="p_in">UX/UI Designer for enterprise software: an accounting ERP, dealer management systems for Mitsubishi Motors, an HRIS and company portals. I take each product from requirements to developer handoff, and write front-end code alongside the team.</p>
+<blockquote data-i="p_q">I design every product on my own, from the first requirement to checking the built screens against the design.</blockquote>
+<div class="acts"><span class="ow"><i></i><span data-i="p_ow">Open to remote work</span></span><a class="bt" href="#projects" data-i="b_see">See projects</a><a class="bt" href="#contact" data-i="b_contact">Contact me</a></div>
+</div>
+</div>
+<div class="box sts" id="sts">
+<div><b><span class="cn" id="yrs" data-n="4">4</span> <span data-i="s_yrs">yrs</span></b><span data-i="s1">Design experience</span></div>
+<div><b><span class="cn" data-n="15">15</span>+</b><span data-i="s2">Products as the sole designer</span></div>
+<div><b><span class="cn" data-n="600">600</span>+</b><span data-i="s3">Variants in one component library</span></div>
+<div><b><span class="cn" data-n="45">45</span>+</b><span data-i="s4">Functions mapped to dev tickets</span></div>
+</div>
+</div></section>
+
+<style>
+.skg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.sk{padding:22px}.sk h3{font-size:17px;margin-bottom:14px}
+.kw{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.kw li{font-size:13px;padding:5px 10px;border-radius:8px;background:var(--c2);color:var(--mu);transition:background .2s,color .2s}
+.kw li:hover{background:var(--acb);color:var(--on)}
+@media(max-width:960px){.skg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.skg{grid-template-columns:1fr}}
+</style>
+<section class="sec"><div class="wrap">
+<p class="lb" data-i="k_lb">Skills</p>
+<div class="skg">
+<div class="box sk"><h3 data-i="k1h">UX research &amp; structure</h3><ul class="kw" data-i="k1"><li>Requirement analysis</li><li>User flows</li><li>Information architecture</li><li>Wireframing</li><li>Role-based workflows</li><li>Approval flows</li><li>Legacy system review</li></ul></div>
+<div class="box sk"><h3 data-i="k2h">UI &amp; design systems</h3><ul class="kw" data-i="k2"><li>Component libraries</li><li>Dashboards</li><li>Data-heavy forms</li><li>Responsive web</li><li>Mobile apps</li><li>Tablet apps</li><li>Light &amp; dark themes</li></ul></div>
+<div class="box sk"><h3 data-i="k3h">Prototyping &amp; front-end</h3><ul class="kw" data-i="k3"><li>Figma prototypes</li><li>Annotated specs</li><li>Developer handoff</li><li>Design QA</li><li>HTML</li><li>SCSS</li><li>JavaScript</li><li>Angular</li><li>Vue.js</li><li>Bootstrap</li><li>WordPress</li></ul></div>
+<div class="box sk"><h3 data-i="k4h">Tools &amp; AI workflow</h3><ul class="kw" data-i="k4"><li>Figma</li><li>Figma Make</li><li>Adobe XD</li><li>Photoshop</li><li>Illustrator</li><li>Canva</li><li>SketchUp</li><li>ChatGPT</li><li>Claude</li><li>ISO/IEC 29110 lifecycle</li></ul></div>
+</div>
+</div></section>
+
+<style>
+.wdo{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.wdo>div{padding:24px}
+.wdo .ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:var(--c2);transition:transform .3s,background .3s}
+.wdo>div:hover .ic{transform:rotate(-8deg) scale(1.08);background:var(--acb)}
+.wdo svg{width:22px;height:22px;stroke:var(--ac);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.wdo>div:hover svg{stroke:var(--on)}
+.wdo h3{font-size:18px;margin:16px 0 8px}.wdo p{color:var(--mu);margin:0;font-size:15px}
+@media(max-width:900px){.wdo{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:560px){.wdo{grid-template-columns:1fr}}
+</style>
+<section class="sec"><div class="wrap">
+<p class="lb" data-i="w_lb">What I do</p>
+<div class="wdo">
+<div class="box"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6v3H9zM7 4.5H5v16h14v-16h-2M8 11h8M8 15h5"/></svg></span><h3 data-i="w1h">Requirement analysis</h3><p data-i="w1p">Work through requirements with SA and BC teams, or directly with clients, before any screen is drawn.</p></div>
+<div class="box"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><rect x="14" y="3.5" width="6" height="5" rx="1"/><path d="M8.5 6H14M17 8.5v7"/></svg></span><h3 data-i="w2h">Flows &amp; information architecture</h3><p data-i="w2p">User flows, role-based status flows and approval steps for systems with many types of user.</p></div>
+<div class="box"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></svg></span><h3 data-i="w3h">Wireframes &amp; prototypes</h3><p data-i="w3p">Wireframes first, then clickable Figma prototypes for review, sped up with Figma Make and AI tools.</p></div>
+<div class="box"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="3.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><path d="M16.5 13v7M13 16.5h7"/></svg></span><h3 data-i="w4h">Design systems</h3><p data-i="w4p">Figma component libraries with variants for every state, and a Bootstrap-based system shared across products.</p></div>
+<div class="box"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 13l3-3 2 2 4-4"/></svg></span><h3 data-i="w5h">UI design</h3><p data-i="w5p">Dashboards, data-heavy tables and forms for the web, plus mobile and tablet apps, in light and dark themes.</p></div>
+<div class="box"><span class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8l-4 4 4 4M16 8l4 4-4 4M13.5 5l-3 14"/></svg></span><h3 data-i="w6h">Handoff &amp; design QA</h3><p data-i="w6p">Screens matched to development tickets, then hands-on help in HTML, Angular and SCSS until the build matches.</p></div>
+</div>
+</div></section>
+
+<style>
+.xp{list-style:none;margin:0;padding:0}
+.xp>li{display:grid;grid-template-columns:150px minmax(0,1fr);gap:28px;padding:26px 0}
+.dt{text-align:right;font-size:13px;color:var(--m2);padding-top:3px;line-height:1.5}.dt span{display:block;color:var(--mu)}
+.xb{position:relative;padding-left:28px;border-left:1px solid var(--ln)}
+.xp{position:relative}
+.xp::before{content:"";position:absolute;left:178px;top:35px;bottom:40px;width:2px;margin-left:-1px;border-radius:2px;background:linear-gradient(var(--ac),var(--br));transform-origin:top;transform:scaleY(var(--tp,0))}
+.xb::before{content:"";position:absolute;z-index:1;left:-4px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.xp>li:first-child .xb::after{content:"";position:absolute;left:-4px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--ac);animation:ping 2s ease-out infinite}
+.xb h3{font-size:20px}.rl{color:var(--ac);margin:4px 0 12px;font-size:14px}
+.xb p{color:var(--mu);margin:0 0 12px;max-width:74ch}
+.xb .tags span{transition:border-color .2s,color .2s}.xb .tags span:hover{border-color:var(--ac);color:var(--ink)}
+@media(max-width:640px){.xp::before{left:0}.xp>li{grid-template-columns:1fr;gap:8px}.dt{text-align:left}.dt span{display:inline;margin-right:8px}}
+</style>
+<section class="sec"><div class="wrap">
+<p class="lb" data-i="x_lb">Work experience</p>
+<ol class="xp">
+<li><div class="dt"><span data-i="x1d">Apr 2025 – Present</span><small id="d1">1 yr 9 mos</small></div><div class="xb"><h3>Always Pioneering Innovation Co., Ltd. (API)</h3><p class="rl" data-i="x_rl">UX/UI Designer · Saha Pathanapibul Group, Bangkok</p>
+<p data-i="x1p1">Sole UX/UI designer, since 2022, for web, mobile and tablet products across the group and its clients: an accounting ERP, dealer management systems for Mitsubishi Motors Thailand and Cambodia, an HRIS, company portals, legal case management and single sign-on.</p>
+<p data-i="x1p2">I turn requirements from SA and BC teams, or from clients directly, into flows, wireframes, high-fidelity UI and prototypes; build and maintain the Figma component libraries; design screens to match development tickets; and help developers build the UI in HTML, Angular and SCSS. I also designed and built the company website on WordPress.</p>
+<p class="lb2" style="margin-top:16px" data-i="x1tl">Projects since 2022</p>
+<div class="tags" style="margin-top:0"><span>ERP Account</span><span>MMTH</span><span>New DMS</span><span>MM Cambodia</span><span>API Work</span><span>HRIS</span><span>API Portal</span><span>Single Sign-On</span><span>e-Card</span><span>MY SPC</span><span>SPC Legal</span><span>Company website</span><span>Office floor plan</span></div></div></li>
+<li><div class="dt"><span data-i="x2d">Nov 2022 – Mar 2025</span><small id="d2">2 yrs 5 mos</small></div><div class="xb"><h3>Chokchaipibul Co., Ltd.</h3><p class="rl" data-i="x_rl">UX/UI Designer · Saha Pathanapibul Group, Bangkok</p><p data-i="x2p">Joined as UX/UI Designer, then moved to API in April 2025 with full tenure and the same role when the group opened the new company.</p></div></li>
+<li><div class="dt"><span>2021 – 2022</span></div><div class="xb"><h3 data-i="x3h">Graduation project, Maejo University</h3><p class="rl">Front-end developer</p><p data-i="x3p">Built the front end of a web-based employee assessment system that helps an organization measure and encourage collaboration, with HTML, CSS, JavaScript and Vue.js. The work was published as a paper and presented as a poster at the 3rd National Conference on Science, Technology and Innovation, Maejo University, in March 2022.</p></div></li>
+<li><div class="dt"><span data-i="x4d">May – Jun 2021</span><small data-i="x4s">2 mos</small></div><div class="xb"><h3>Sapphire Research and Development Co., Ltd.</h3><p class="rl" data-i="x4rl">Intern · Software tester, UX/UI and graphic design</p><p data-i="x4p">Designed the UI of a personnel data warehouse for the Institute of Community Colleges, a 4-page brochure and process infographics for the Office of the Teacher Civil Service and Educational Personnel Commission (OTEPC), and a restaurant logo, and tested software.</p><div class="tags"><span>Data warehouse UI</span><span>OTEPC brochure</span><span>OTEPC infographic</span><span>Thai à la Cuisine logo</span></div></div></li>
+<li><div class="dt"><span>2019 – 2021</span></div><div class="xb"><h3>A Gen Event Agency Co., Ltd.</h3><p class="rl" data-i="x5rl">Event staff (part-time)</p><p data-i="x5p">Worked at events part-time while studying.</p></div></li>
+</ol>
+</div></section>
+
+<style>
+.ec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.ecb{padding:clamp(20px,3vw,32px)}.ecb h3{font-size:20px}
+.mt{color:var(--mu);margin:6px 0 0;font-size:15px}
+.cr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px}
+.edl{display:grid;gap:18px}.edl>div+div{padding-top:18px;border-top:1px solid var(--ln)}
+.crl{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.crl li{display:grid;grid-template-columns:46px minmax(0,1fr);gap:12px}
+.crl .y{color:var(--ac);font-weight:600;font-variant-numeric:tabular-nums;font-size:14px;padding-top:1px}
+.crl b{display:block;font-weight:600;line-height:1.4}.crl span{display:block;color:var(--m2);font-size:14px;margin-top:2px}.crl p{margin:4px 0 0;color:var(--mu);font-size:14px;line-height:1.5}
+@media(max-width:700px){.ec{grid-template-columns:1fr}.cr{grid-template-columns:1fr}}
+</style>
+<section class="sec"><div class="wrap">
+<p class="lb" data-i="e_lb">Education &amp; certificates</p>
+<div class="ec">
+<div class="box ecb"><p class="lb2" data-i="e_ed">Education</p>
+<div class="edl">
+<div><h3 data-i="e_uni">Maejo University</h3><p class="mt" data-i="e_deg">B.Sc. Computer Science, Faculty of Science</p><p class="mt" data-i="e_loc">Chiang Mai, Thailand · 2018 – 2022</p></div>
+<div><h3 data-i="e_sch">Yupparaj Wittayalai School</h3><p class="mt" data-i="e_sch2">Mathematics–Science program</p><p class="mt" data-i="e_sch3">Chiang Mai, Thailand · 2015 – 2017</p></div>
+</div>
+<p class="lb2" style="margin-top:24px" data-i="e_lang">Languages</p><p class="mt" data-i="e_langs">Thai (native), English</p></div>
+<div class="box ecb"><p class="lb2" data-i="e_cert">Certificates and training</p><ul class="crl" id="crl"></ul></div>
+</div>
+</div></section>
+
+<style>
+.cta2{background:linear-gradient(140deg,rgba(10,41,71,.95),var(--cd) 62%);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.cta2 h2{font-size:clamp(28px,3.4vw,40px)}.cta2 h2 span{color:var(--ac)}
+.cta2 .mt{margin-top:14px;font-size:16px}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.cl li{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:52px;padding:10px 16px;border:1px solid var(--ln);border-radius:12px;background:var(--c2);transition:border-color .2s,transform .2s}
+.cl li:hover{border-color:var(--ac);transform:translateX(4px)}
+.cl small{color:var(--m2);font-size:14px}
+.cl a{font-weight:500;text-decoration:none;overflow-wrap:anywhere;text-align:right}.cl a:hover{color:var(--ac)}
+.cl .na{color:var(--m2);font-size:14px}
+@media(max-width:760px){.cta2{grid-template-columns:1fr}}
+</style>
+<section class="sec" id="contact"><div class="wrap"><div class="box cta2">
+<div><h2 data-i="c_h2">Let's make your next system <span>easier to use</span>.</h2><p class="mt" data-i="c_mt">Open to fully remote UX/UI roles, based in Chiang Mai. I reply fastest by email.</p><div class="acts"><button class="bt a" id="cpb" hidden data-i="c_copy">Copy email address</button><a class="bt" href="#projects" data-i="b_see">See projects</a></div></div>
+<ul class="cl" id="cl"></ul>
+</div></div></section>
+</div>
+
+<div id="v-projects" hidden>
+<style>
+/* mini product UIs, scaled by container width */
+.ui{--u:1cqw;--ub:#fff;--ul:#e5e7f2;--ut:#d3d6e8;--ud:#80859f;--up:#3b5bdb;--us:#b6c2f3;--uc:#f2f3fa;container-type:inline-size;position:relative;background:var(--ub);border-radius:8px;overflow:hidden;display:flex;flex-direction:column;aspect-ratio:16/9;box-shadow:0 14px 30px -16px rgba(0,0,0,.7);transition:transform .25s}
+.ui.dk{--ub:#151831;--ul:#272b4f;--ut:#343a66;--ud:#8f95c4;--up:#6b84f0;--us:#39417a;--uc:#1c2042}
+.ui.ph{aspect-ratio:9/18.5;border-radius:12px;--u:2.8cqw}.ui.tb{aspect-ratio:4/3;--u:1.35cqw}
+:where(.ui i){display:block;font-style:normal}
+.tp{flex:none;height:calc(var(--u)*7);display:flex;align-items:center;gap:calc(var(--u)*2);padding:0 calc(var(--u)*3);border-bottom:1px solid var(--ul)}
+.ph .tp{height:calc(var(--u)*5);border:0}
+.lg,.av2{flex:none;width:calc(var(--u)*3.4);height:calc(var(--u)*3.4);border-radius:calc(var(--u)*1);background:var(--up)}.av2{border-radius:50%;background:var(--us)}
+.sp{flex:1}
+.l{flex:none;height:calc(var(--u)*1.3);border-radius:9px;background:var(--ut)}
+.ui .d{background:var(--ud)}.ui .h{height:calc(var(--u)*2.4);background:var(--ud)}
+.bd{flex:1;display:flex;min-height:0}
+.sd{width:17%;flex:none;padding:calc(var(--u)*3) calc(var(--u)*2.4);display:flex;flex-direction:column;gap:calc(var(--u)*2.4);border-right:1px solid var(--ul)}
+.mn{flex:1;padding:calc(var(--u)*3);display:flex;flex-direction:column;gap:calc(var(--u)*2.4);min-height:0;overflow:hidden}
+.r{display:flex;gap:calc(var(--u)*2);align-items:center}.st{flex:1;align-items:stretch;min-height:0}
+.k,.bx{flex:1;border:1px solid var(--ul);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2);display:flex;flex-direction:column;gap:calc(var(--u)*1.6)}
+.ch{flex:1.6;display:flex;align-items:flex-end;gap:calc(var(--u)*1.2);border:1px solid var(--ul);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*2)}
+.b{flex:1;background:var(--up);border-radius:calc(var(--u)*.6) calc(var(--u)*.6) 0 0}.ui .b2{background:var(--us)}
+.pl{flex:none;width:calc(var(--u)*7);height:calc(var(--u)*2.6);border-radius:9px;background:var(--ut)}
+.bn{flex:none;height:calc(var(--u)*4.2);width:calc(var(--u)*12);border-radius:calc(var(--u)*1.1);background:var(--up)}
+.cd{background:var(--ub);border:1px solid var(--ul);border-radius:calc(var(--u)*1);padding:calc(var(--u)*1.6);display:flex;flex-direction:column;gap:calc(var(--u)*1.3)}
+.col{flex:1;background:var(--uc);border-radius:calc(var(--u)*1.2);padding:calc(var(--u)*1.4);display:flex;flex-direction:column;gap:calc(var(--u)*1.4)}
+.fl{display:flex;flex-direction:column;gap:calc(var(--u)*1)}
+.g2,.g3,.g4{display:grid;gap:calc(var(--u)*2.2)}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.im{flex:none;width:calc(var(--u)*10);height:calc(var(--u)*10);border-radius:calc(var(--u)*1.4)}
+.nb{flex:none;justify-content:space-around;padding:calc(var(--u)*3);border-top:1px solid var(--ul)}
+.tr{padding:calc(var(--u)*1.7) calc(var(--u)*2);border-bottom:1px solid var(--ul)}.th0{background:var(--uc)}
+.tabsm{gap:calc(var(--u)*3);padding-bottom:calc(var(--u)*1.6);border-bottom:1px solid var(--ul)}
+.hz{flex:1;background:linear-gradient(120deg,#132c54,#3b5bdb);padding:calc(var(--u)*4) calc(var(--u)*5);display:flex;flex-direction:column;justify-content:center;gap:calc(var(--u)*1.8)}
+.ui svg{flex:1;min-height:0;width:100%;display:block}.ui svg.lnc path{fill:none;vector-effect:non-scaling-stroke}
+.ui.gd .sd{background:linear-gradient(#dcb84f,#b78f2d);border:0}.ui.gd .sd .l{background:rgba(255,255,255,.75)}.ui.gd .th0{background:#7a6340}.ui.gd .th0 .l{background:#fff}
+.tw:has(.ph+.ph) .ph{flex:0 0 34%}
+.ui .pr{background:var(--up)}.ui .ok{background:#1fb57a}.ui .wa{background:#f5a524}.ui .er{background:#ef4462}
+.tw{width:100%;display:flex;gap:3%;align-items:center;justify-content:center}
+.tw .ui{width:100%}.tw .ph{flex:0 0 26%;width:auto}.tw .tb{flex:1;width:auto}
+
+.tw{transition:transform .25s ease-out;transform-style:preserve-3d}
+/* project cards */
+.phd{font-size:clamp(36px,4.4vw,52px)}
+.sub{color:var(--mu);margin:10px 0 0;max-width:64ch}
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 28px}
+.fc{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--ln);background:var(--cd);color:var(--mu);font:500 14px var(--ff);cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.fc:hover{border-color:var(--m2);color:var(--ink)}
+.fc[aria-pressed=true]{border-color:var(--acb);color:var(--on);background:var(--acb)}
+.fc b{font-weight:500;opacity:.7;margin-left:6px}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pg3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pj{overflow:hidden;display:flex;flex-direction:column}
+.pj .th{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;padding:6%;background:var(--th);border-bottom:1px solid var(--ln);cursor:zoom-in;perspective:900px}
+.zm{position:absolute;right:12px;top:12px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(20,21,23,.85);opacity:0;transform:scale(.8);transition:opacity .2s,transform .2s}
+.zm svg{width:16px;height:16px;stroke:#F3E4C9;fill:none;stroke-width:2;stroke-linecap:round}
+.pj .th{position:relative}.pj .th:hover .zm,.pj .th:focus-visible .zm{opacity:1;transform:none}
+.pb{padding:22px clamp(18px,2.4vw,28px) 26px;display:flex;flex-direction:column;flex:1}
+.pt{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.no{font-size:13px;color:var(--m2);font-variant-numeric:tabular-nums}
+.cat{display:inline-flex;align-items:center;gap:7px;font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;color:var(--mu);background:var(--c2);border:1px solid var(--ln);white-space:nowrap}.cat::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--h)}
+.pj h3{font-size:22px;margin-top:10px}
+.sbt{color:var(--m2);font-size:14px;margin:4px 0 0}
+.ds{color:var(--mu);margin:12px 0 0}
+.mx{display:flex;flex-wrap:wrap;gap:28px;margin-top:16px}
+.mx b{display:block;color:var(--ac);font-size:22px;font-weight:600;line-height:1.1}.mx span{font-size:13px;color:var(--m2)}
+.wi{margin-top:18px;padding-top:16px;border-top:1px solid var(--ln)}
+.wi ul{margin:0;padding-left:18px;color:var(--mu);font-size:15px}.wi li{margin-bottom:6px}
+.pj .tags{margin-top:auto;padding-top:16px}
+.lks{display:flex;flex-wrap:wrap;gap:14px;margin-top:14px}.lks a{color:var(--ac);font-weight:600;font-size:14px;text-decoration:none}.lks a:hover{text-decoration:underline}
+.bh{font-size:clamp(24px,2.6vw,30px);margin:clamp(40px,6vw,64px) 0 8px}
+.note{font-size:13px;color:var(--m2);margin:18px 0 0}
+.pj .th.im{padding:6%;overflow:hidden}.pj .th.im .shot{min-height:0}
+.shot{width:100%;height:100%;border-radius:10px;overflow:hidden;background:#fff;border:1px solid var(--shb);box-shadow:0 12px 30px var(--shs);transition:transform .25s ease-out}
+.shot img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+#v-projects>section{animation:up .45s ease-out both}
+@media(max-width:900px){.pg,.pg3{grid-template-columns:1fr}}
+</style>
+<section class="sec" style="padding-top:clamp(32px,5vw,64px)"><div class="wrap">
+<h2 class="phd" data-i="j_h">Projects</h2>
+<p class="sub" data-i="j_sub">Enterprise systems I designed on my own, from requirements to developer handoff. Click a project to read the full case study.</p>
+<div class="flt" id="flt" role="toolbar" aria-label="Filter projects"></div>
+<div class="pg" id="pg"></div>
+<p class="note" data-i="j_note">Screens come from my Figma and portfolio files. The office floor plan and company shirt are shown as simplified illustrations.</p>
+<h3 class="bh" data-i="j_sh">Student and internship work</h3>
+<p class="sub" style="margin:0 0 22px" data-i="j_ssub">Projects from Maejo University and my internship at Sapphire Research and Development.</p>
+<div class="pg" id="pgs"></div>
+<h3 class="bh" data-i="j_bh">Brand, print and space</h3>
+<p class="sub" style="margin:0 0 22px" data-i="j_bsub">Logos, packaging, apparel and 3D space design.</p>
+<div class="pg3" id="pg3"></div>
+</div></section>
+</div>
+<style>
+#v-case .cw{max-width:920px}
+.csb{display:inline-flex;align-items:center;gap:8px;color:var(--mu);text-decoration:none;font-size:15px;padding:8px 0;margin-bottom:22px;transition:color .2s,transform .2s}.csb:hover{color:var(--ink);transform:translateX(-3px)}
+.cst{display:flex;flex-wrap:wrap;gap:8px}.cst .tg{font-size:13px;line-height:1;padding:7px 11px;border-radius:999px;background:var(--c2);border:1px solid var(--ln);color:var(--mu)}
+.csh{font-size:clamp(34px,5vw,58px);margin-top:18px}
+.css{color:var(--m2);margin:10px 0 0;font-size:16px}
+.csl{color:var(--mu);font-size:clamp(17px,1.6vw,19px);margin:14px 0 0;max-width:62ch}
+.csl+.lks{margin-top:16px}
+.csc{margin-top:32px;border-radius:18px;background:var(--th);border:1px solid var(--ln);padding:clamp(12px,3vw,32px);display:flex;justify-content:center}
+.csc.mk .tw{width:min(100%,640px)}
+.csz{display:block;width:100%;padding:0;border:0;background:none;cursor:zoom-in;border-radius:10px;font:inherit;color:inherit}
+.csz img{display:block;width:100%;height:auto;border-radius:10px;box-shadow:0 14px 40px var(--shs);border:1px solid var(--shb);transition:transform .3s}
+.csz:hover img{transform:translateY(-3px)}
+.csm{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));margin-top:20px;overflow:hidden}
+.csm div{padding:18px 22px;border-left:1px solid var(--ln)}.csm div:first-child{border-left:0}
+.csm small{display:block;color:var(--m2);font-size:13px}.csm b{display:block;font-weight:500;margin-top:4px;line-height:1.4}
+.csr{margin:16px 0 0;color:var(--m2);font-size:14px;text-align:center;line-height:1.8}.csr b{color:var(--mu);font-weight:600;margin-right:6px}
+.cs2{margin-top:clamp(52px,7vw,88px)}
+.cs2 h2{font-size:clamp(26px,3vw,34px);margin-bottom:16px}
+.cs2>p{color:var(--mu);max-width:68ch;margin:0}
+.csx{margin-top:20px;padding:22px 26px}.csx p{margin:0;color:var(--mu)}.csx p+p{margin-top:10px}.csx b{color:var(--ink);font-weight:600}
+.csg{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.csg .box{padding:22px}.csg .n{color:var(--ac);font-weight:600;font-size:14px}.csg h3{font-size:18px;margin:8px 0}.csg p{color:var(--mu);margin:0;font-size:15px}
+.csp{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;counter-reset:s}
+.csp li{counter-increment:s;padding:18px 16px;border-radius:14px;background:var(--cd);border:1px solid var(--ln)}
+.csp li::before{content:counter(s,decimal-leading-zero);display:block;color:var(--ac);font-weight:600;font-size:13px;margin-bottom:10px}
+.csp b{display:block;font-size:15px;font-weight:600;line-height:1.3}.csp span{display:block;color:var(--m2);font-size:13px;margin-top:6px;line-height:1.5}
+.csd{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.csd .box{padding:22px}.csd h3{font-size:17px;margin-bottom:10px}.csd ul{margin:0;padding-left:18px;color:var(--mu);font-size:15px}.csd li{margin-bottom:4px}
+.cse{list-style:none;margin:0;padding:0;counter-reset:d}
+.cse li{counter-increment:d;display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:8px;padding:20px 0;border-top:1px solid var(--ln)}
+.cse li::before{content:counter(d,decimal-leading-zero);grid-row:span 2;color:var(--ac);font-weight:600;font-size:20px;line-height:1.25}
+.cse h3{font-size:18px}.cse p{color:var(--mu);margin:6px 0 0}
+.cs2 .mx{margin:0 0 18px}
+.csn{color:var(--m2);font-size:14px;margin:0 0 4px}
+.csf{margin:22px 0 0}.csf figcaption{color:var(--m2);font-size:14px;margin-top:10px;text-align:center}
+.cso{padding:24px 26px;border-left:3px solid var(--ac)}.cso p{margin:0;font-size:17px;color:var(--ink)}
+.csw{margin:0;padding-left:18px;color:var(--mu)}.csw li{margin-bottom:8px}
+.csnav{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:clamp(56px,8vw,96px)}
+.csnav a{display:block;padding:20px 22px;border:1px solid var(--ln);border-radius:16px;background:var(--cd);text-decoration:none;transition:border-color .2s,transform .2s}.csnav a:hover{border-color:var(--ac);transform:translateY(-2px)}
+.csnav a:last-child{text-align:right}.csnav small{display:block;color:var(--m2);font-size:13px}.csnav b{display:block;font-size:18px;margin-top:4px;font-weight:600}
+#v-case>section{animation:up .45s ease-out both}
+@media(max-width:900px){.csp{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.csp{grid-template-columns:repeat(2,minmax(0,1fr))}.csd{grid-template-columns:1fr}.csm{grid-template-columns:1fr 1fr}.csm div{padding:14px 16px}.csm div:nth-child(odd){border-left:0}.csm div:nth-child(n+3){border-top:1px solid var(--ln)}.csm b{font-size:15px}.csnav{grid-template-columns:1fr}.csnav a:last-child{text-align:left}.cse li{grid-template-columns:40px minmax(0,1fr)}}
+</style>
+<div id="v-case" hidden></div>
+</main>
+
+<style>
+.ft .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:28px;border-top:1px solid var(--ln);color:var(--m2);font-size:14px}
+.ft a{text-decoration:none}.ft a:hover{color:var(--ink)}
+.tot{position:fixed;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:9;width:46px;height:46px;border-radius:50%;border:1px solid var(--ln);background:var(--cd);color:var(--ink);display:grid;place-items:center;cursor:pointer;opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .3s,transform .3s,background .2s}
+.tot.on{opacity:1;transform:none;pointer-events:auto}.tot:hover{background:var(--acb)}
+.tot svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+dialog{width:min(1000px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border:1px solid var(--ln);border-radius:18px;padding:0;background:var(--cd);color:var(--ink);overflow:auto}
+dialog[open]{animation:pop .25s ease-out}@keyframes pop{from{opacity:0;transform:scale(.96)}}
+dialog::backdrop{background:var(--scr)}
+.lh{display:flex;justify-content:space-between;gap:16px;padding:20px 22px;align-items:flex-start}
+.lh h3{font-size:24px}.lh p{margin:4px 0 0;color:var(--m2);font-size:14px}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--ln);background:var(--c2);color:var(--ink);font-size:22px;line-height:1;cursor:pointer;transition:transform .2s}.x:hover{transform:rotate(90deg)}
+.lv{margin:0 22px;border-radius:12px;background:var(--th);padding:clamp(18px,4vw,44px);display:flex;justify-content:center}
+.lv .tw{width:min(100%,760px);animation:up .35s ease-out}
+.lv.g{display:block;padding:clamp(10px,2vw,18px)}
+.gm{margin:0}.gm a{display:block;cursor:zoom-in}.gm img{display:block;width:100%;max-height:66dvh;object-fit:contain;border-radius:8px;background:var(--nv);animation:up .3s ease-out}
+.gm figcaption{margin-top:10px;font-size:14px;color:var(--mu);text-align:center}
+.gt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+.gt button{padding:0;width:92px;aspect-ratio:16/10;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--nv);cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
+.gt button:hover,.gt button:focus-visible{opacity:1}.gt button[aria-pressed=true]{border-color:var(--ac);opacity:1}
+.gt img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
+@media(max-width:600px){.gt button{width:68px}}
+.lf{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 22px 4px}
+.lf span{color:var(--m2);font-size:14px}
+.hint{text-align:center;color:var(--m2);font-size:13px;margin:6px 0 18px}
+</style>
+<footer class="ft"><div class="wrap"><span data-i="f_loc">© 2026 Siripim Mordu · Chiang Mai, Thailand</span><a href="#about" data-i="f_top">Back to top</a></div></footer>
+<button class="tot" id="tot" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+<dialog id="lbx" aria-labelledby="lnm">
+<div class="lh"><div><h3 id="lnm"></h3><p id="lsub"></p></div><button class="x" id="lx" aria-label="Close">×</button></div>
+<div class="lv" id="lv"></div>
+<div class="lf"><button class="bt" id="lp" data-i="l_prev">← Prev</button><span id="lc"></span><button class="bt" id="lnx" data-i="l_next">Next →</button></div>
+<p class="hint" data-i="l_hint">Esc or click outside to close</p>
+</dialog>
+
+<script>{
+// Contact details: fill these in before sharing the page
+const ME={email:'siripim.morduu@gmail.com',phone:'093-442-3593',linkedin:''};
+
+const $=id=>document.getElementById(id);
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const L=(w,c='',s='')=>`<i class="l ${c}" style="width:${w}%;${s}"></i>`;
+const pl=(c,s='')=>`<i class="pl ${c}" style="${s}"></i>`;
+const bar=()=>`<i class="tp"><i class="lg"></i>${L(16,'d')}<i class="sp"></i>${L(10)}<i class="av2"></i></i>`;
+const side=()=>`<i class="sd">${[72,58,80,50,66,54,70].map((w,i)=>L(w,i==1?'pr':'')).join('')}</i>`;
+const win=(m,o='',st='')=>`<div class="ui ${o}" style="${st}">${bar()}<i class="bd">${side()}<i class="mn">${m}</i></i></div>`;
+const fld=w=>`<i class="fl">${L(w)}<i class="cd" style="height:calc(var(--u)*4.6)"></i></i>`;
+const btns=`<i class="r"><i class="sp"></i><i class="bn" style="background:var(--ut)"></i><i class="bn"></i></i>`;
+const chair=(x,y)=>`<circle cx="${x}" cy="${y}" r="1.5" fill="#b3b3ad"/>`;
+const desk=(x,y,w=14)=>`<rect x="${x}" y="${y}" width="${w}" height="5.5" fill="#ebebe6" stroke="#9c9c96" stroke-width=".4"/>`;
+const M={
+ dash:()=>win(`<i class="r">${L(26,'h')}<i class="sp"></i><i class="bn"></i></i><i class="r">${['pr','wa','ok','er'].map(c=>`<i class="k">${L(50)}<i class="r">${L(44,'h')}${pl(c,'width:20%')}</i></i>`).join('')}</i><i class="r st"><i class="ch">${[62,40,78,55,90,60,70,48,84,66,96,72].map((h,i)=>`<i class="b ${i%2?'b2':''}" style="height:${h}%"></i>`).join('')}</i><i class="bx">${L(46,'d')}${[[50,28,18],[40,34,22],[62,22,12],[34,40,22],[56,26,14]].map(a=>`<i class="r" style="gap:2px">${a.map((w,j)=>L(w,['pr','wa','er'][j],'height:calc(var(--u)*2)')).join('')}</i>`).join('')}</i></i>`),
+ kanban:()=>win(`<i class="r">${L(22,'h')}<i class="sp"></i>${pl('','background:var(--uc)')}${pl('','background:var(--uc)')}${pl('pr')}<i class="bn"></i></i><i class="r st" style="align-items:flex-start">${[['pr',3],['wa',2],['ok',3],['er',1]].map(([c,n])=>`<i class="col"><i class="r">${pl(c,'width:calc(var(--u)*2.4)')}${L(44,'d')}</i>${Array.from({length:n},(_,j)=>`<i class="cd">${L(80-j*12,'d')}${L(52)}<i class="r">${pl(c,'width:32%;height:calc(var(--u)*1.8)')}<i class="sp"></i><i class="av2" style="width:calc(var(--u)*2.6);height:calc(var(--u)*2.6)"></i></i></i>`).join('')}</i>`).join('')}</i>`),
+ form:()=>win(`<i class="r tabsm">${[12,10,10,10,10].map((w,i)=>L(w,i?'':'pr')).join('')}</i><i class="g3">${[44,36,50,30,40,46,34,52,38].map(fld).join('')}</i><i class="bx">${[0,1,2].map(()=>`<i class="r">${L(14,'d')}${L(40)}<i class="sp"></i>${L(12,'d')}</i>`).join('')}</i>${btns}`),
+ mobile:()=>`<div class="ui ph"><i class="tp">${L(16,'d')}<i class="sp"></i>${L(12)}</i><i class="mn">${L(62,'h')}<i class="cd" style="height:calc(var(--u)*7);background:var(--uc)"></i>${['#dfe2ff','#ffe4cf','#d6f3e6','#ffd9e2'].map((b,i)=>`<i class="cd" style="flex-direction:row;align-items:center;gap:calc(var(--u)*2)"><i class="im" style="background:${b}"></i><i class="fl" style="flex:1;gap:calc(var(--u)*1.6)">${L(84,'d')}${L(54)}${pl(['pr','wa','ok','pr'][i],'width:44%')}</i></i>`).join('')}</i><i class="r nb">${[1,0,0,0].map(a=>`<i class="lg" style="${a?'':'background:var(--ut)'}"></i>`).join('')}</i></div>`,
+ tablet:()=>win(`<i class="r">${L(30,'h')}<i class="sp"></i>${pl('ok')}${pl('pr')}</i><i class="g2">${[40,30,50,36,44,28].map(fld).join('')}</i><i class="bx">${[70,55,62].map(w=>`<i class="r">${pl('ok','width:calc(var(--u)*2.4)')}${L(w,'d')}</i>`).join('')}</i>${btns}`,'tb'),
+ burn:()=>win(`<i class="r">${L(24,'h')}<i class="sp"></i>${pl('ok')}<i class="bn"></i></i><i class="r">${[0,1,2].map(()=>`<i class="k">${L(44)}${L(30,'h')}</i>`).join('')}</i><i class="r st"><i class="bx" style="flex:1.5"><svg class="lnc" viewBox="0 0 100 50" preserveAspectRatio="none"><path d="M0 3L100 47" stroke="#4a5090" stroke-dasharray="3 3"/><path d="M0 3H12V9H26V14H38V23H52V27H66V35H80V40" stroke="#8f9ff5" stroke-width="2"/></svg></i><i class="bx">${[60,72,48,66,54].map((w,i)=>`<i class="r">${L(w,'d')}<i class="sp"></i>${pl(i<2?'ok':'pr','width:18%')}</i>`).join('')}</i></i>`,'dk'),
+ links:()=>`<div class="ui">${bar()}<i class="mn">${L(30,'h')}${L(46)}<i class="g4" style="flex:1">${['#3b5bdb','#1fb57a','#f5a524','#ef4462','#7b61ff','#00a3c4','#3b5bdb','#ff7a45'].map(c=>`<i class="cd" style="justify-content:center"><i class="lg" style="background:${c}"></i>${L(70,'d')}${L(44)}</i>`).join('')}</i><i class="r" style="gap:calc(var(--u)*.8)">${Array.from({length:14},(_,i)=>`<i class="pl" style="flex:1;width:auto;height:calc(var(--u)*3.4);background:${i==4||i==11?'#ffc9d6':'var(--uc)'}"></i>`).join('')}</i></i></div>`,
+ table:()=>win(`<i class="r">${L(26,'h')}<i class="sp"></i>${pl('','width:24%;height:calc(var(--u)*4);background:var(--uc)')}<i class="bn"></i></i><i class="bx" style="gap:0;padding:0">${['','ok','wa','pr','ok','er','wa','ok'].map((c,i)=>`<i class="r tr${i?'':' th0'}">${L(12,'d')}${L(30,i?'':'d')}${L(18)}<i class="sp"></i>${c?pl(c,'width:12%'):L(10,'d')}</i>`).join('')}</i>`),
+ site:()=>`<div class="ui"><i class="tp">${L(12,'d')}<i class="sp"></i>${L(7)}${L(7)}${L(7)}${L(7)}<i class="bn" style="height:calc(var(--u)*3.6);width:calc(var(--u)*10)"></i></i><i class="hz">${L(46,'','height:calc(var(--u)*3.2);background:#fff')}${L(34,'','background:rgba(255,255,255,.6)')}<i class="bn" style="background:#fff;margin-top:calc(var(--u)*1)"></i></i><i class="mn" style="flex:.8"><i class="g3" style="flex:1">${[0,1,2].map(()=>`<i class="cd"><i class="im" style="width:100%;height:calc(var(--u)*6);background:var(--uc)"></i>${L(70,'d')}${L(50)}</i>`).join('')}</i></i></div>`,
+ grad:()=>win(`<i class="r">${L(28,'h')}<i class="sp"></i>${[1,1,1,1,0].map(a=>`<i class="av2" style="width:calc(var(--u)*2.4);height:calc(var(--u)*2.4);background:${a?'#f5b324':'var(--ut)'}"></i>`).join('')}</i><i class="r st"><i class="bx" style="align-items:center;justify-content:center"><svg viewBox="0 0 100 100" style="flex:none;width:72%;height:auto"><polygon points="50,6 94,38 77,92 23,92 6,38" fill="none" stroke="#d3d6e8"/><polygon points="50,28 73,44 64,72 36,72 27,44" fill="none" stroke="#d3d6e8"/><polygon points="50,12 86,40 70,84 28,80 16,40" fill="rgba(58,160,216,.22)" stroke="#3aa0d8" stroke-width="1.6"/></svg></i><i class="bx">${[0,1,2,3,4].map(i=>`<i class="r"><i class="av2" style="width:calc(var(--u)*2.6);height:calc(var(--u)*2.6)"></i>${L(40-i*4,'d')}<i class="sp"></i>${L(12,i<1?'pr':'')}</i>`).join('')}</i></i>`,'','--up:#3aa0d8;--us:#bfe3f5'),
+ dw:()=>win(`<i class="r">${L(30,'h')}<i class="sp"></i>${pl('','width:22%;height:calc(var(--u)*3.6);background:var(--uc)')}</i><i class="bx" style="gap:0;padding:0">${Array.from({length:8},(_,i)=>`<i class="r tr${i?'':' th0'}">${L(6,'d')}${L(22,'d')}${L(36)}<i class="sp"></i>${L(4,'d')}</i>`).join('')}</i>`,'gd','--up:#6b4fa0;--us:#d9c7ef'),
+ broch:()=>`<div class="ui"><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#e9ecf1"/>${[8,82].map((x,j)=>`<g transform="translate(${x} 10)"><rect width="70" height="70" fill="#fff"/><path d="M0 0H22L0 14Z" fill="#b3262f"/><path d="M70 70H46L70 54Z" fill="#d4a72c"/><rect x="8" y="10" width="${j?30:24}" height="4" rx="1" fill="#3a2a2a"/>${[20,26,32].map(y=>`<rect x="8" y="${y}" width="${j?26:22}" height="2" rx="1" fill="#c9ccd6"/>`).join('')}${j?'<rect x="8" y="51.4" width="55" height=".8" fill="#2f9e57"/>'+[0,1,2,3,4].map(i=>`<rect x="${8+i*11.5}" y="46" width="9" height="12" rx="1.5" fill="${['#2f9e57','#2f9e57','#f0a830','#e46f3a','#3a7bd5'][i]}"/>`).join(''):`${[[38,26],[62,26],[36,54],[64,54],[50,62]].map(([a,b])=>`<line x1="50" y1="40" x2="${a}" y2="${b}" stroke="#7aa7d6" stroke-width=".5"/><circle cx="${a}" cy="${b}" r="4" fill="#cfe3f5" stroke="#7aa7d6" stroke-width=".4"/>`).join('')}<circle cx="50" cy="40" r="9" fill="#d9e6f5" stroke="#7aa7d6" stroke-width=".5"/>`}</g>`).join('')}</svg></div>`,
+ book1:()=>`<div class="ui ph" style="background:#ffd970"><i style="flex:1.1;background:#f28c28;border-radius:0 0 calc(var(--u)*14) calc(var(--u)*14);display:grid;place-items:center"><i style="width:calc(var(--u)*30);height:calc(var(--u)*30);border-radius:50%;background:#fff1cf;border:calc(var(--u)*1.4) solid #8a5520"></i></i><i class="mn" style="flex:1;justify-content:center">${['#3b5998','#fff','#fff4d8','#fff4d8','#c2453b'].map(c=>`<i style="height:calc(var(--u)*6);border-radius:9px;background:${c}"></i>`).join('')}</i></div>`,
+ book2:()=>`<div class="ui ph" style="--uc:#fff4d8"><i class="tp" style="background:#ffd970">${L(30,'d')}<i class="sp"></i><i class="lg" style="background:#f28c28"></i></i><i class="mn"><i style="flex:none;height:calc(var(--u)*20);border-radius:calc(var(--u)*2);background:linear-gradient(120deg,#f6b26b,#f28c28)"></i>${L(40,'h')}<i class="g3">${['#5b7db1','#d9534f','#8fbf6a','#e2b13c','#7a5ea8','#4aa3a2'].map(c=>`<i style="aspect-ratio:3/4;border-radius:calc(var(--u)*1);background:${c}"></i>`).join('')}</i></i><i class="r nb">${[1,0,0,0].map(a=>`<i class="lg" style="background:${a?'#f28c28':'var(--ut)'}"></i>`).join('')}</i></div>`,
+ hotel:()=>`<div class="ui"><i class="tp" style="background:#1f3f4f;border:0;justify-content:center"><i class="l" style="width:16%;height:calc(var(--u)*2.6);background:#fff"></i></i><i class="r" style="flex:none;background:#1f3f4f;justify-content:center;gap:calc(var(--u)*5);padding-bottom:calc(var(--u)*1.6)">${[0,1,2,3,4].map(()=>L(7,'','background:#9fb3bd')).join('')}</i><i style="flex:1;position:relative;background:linear-gradient(#bfe2f5 0 45%,#6aa84f 45%)"><svg viewBox="0 0 160 70" preserveAspectRatio="xMidYMax slice" style="position:absolute;inset:0;height:100%">${[[40,18],[80,14],[120,20]].map(([x,y])=>`<path d="M${x-22} ${y+8}Q${x} ${y-8} ${x+22} ${y+8}Z" fill="#efe9dc"/><line x1="${x}" y1="${y+6}" x2="${x}" y2="${y+34}" stroke="#7a6a55" stroke-width="1.2"/><rect x="${x-14}" y="${y+30}" width="28" height="3" fill="#8a6f4c"/>`).join('')}</svg></i><i class="r" style="flex:none;padding:calc(var(--u)*2) calc(var(--u)*4);background:#1f3f4f">${L(30,'','background:#fff')}</i></div>`,
+ prof:()=>`<div class="ui"><i class="tp" style="background:#2b2f36;border:0">${L(14,'','background:#8b919c')}<i class="sp"></i><i class="av2"></i></i><i class="bd"><i class="sd" style="background:#353a43;border:0">${[60,72,50,66,54,70].map((w,i)=>L(w,'',i==1?'background:#e0b52b':'background:#6b717c')).join('')}</i><i class="mn"><i style="flex:none;height:calc(var(--u)*5);background:#8e1e1e;border-radius:3px;display:flex;align-items:center;padding:0 calc(var(--u)*2)"><i class="l" style="width:22%;background:#f2c94c"></i></i><i class="g3" style="flex:1">${['#c9c3b8','#9aa3ad','#6f7d8c'].map(c=>`<i style="background:${c};border-radius:2px"></i>`).join('')}</i><i style="flex:none;height:calc(var(--u)*6);background:#2b2f36;border-radius:2px"></i></i></i></div>`,
+ logos:()=>`<div class="ui" style="background:#f4f4f1"><i class="g3" style="flex:1;padding:calc(var(--u)*4);gap:calc(var(--u)*2.4)">${[['#111','#c9a24a','d'],['#f6b638','#5a3a12','c'],['#fff','#1f8a4c','r'],['#f2c230','#d33','d'],['#fde3e1','#e88','c'],['#fff','#2e7d32','r']].map(([bg,fg,k])=>`<i style="display:grid;place-items:center;background:#fff;border-radius:calc(var(--u)*1.4);border:1px solid #e6e4de"><i style="width:40%;aspect-ratio:1;background:${bg};border:calc(var(--u)*.8) solid ${fg};border-radius:${k=='c'?'50%':k=='r'?'calc(var(--u)*1.2)':'2px'};${k=='d'?'transform:rotate(45deg) scale(.8);':''}"></i></i>`).join('')}</i></div>`,
+ jar:()=>`<div class="ui" style="background:#f7f3e8"><svg viewBox="0 0 160 90" aria-hidden="true"><ellipse cx="80" cy="82" rx="40" ry="3" fill="#e3dccb"/><rect x="46" y="20" width="68" height="60" rx="8" fill="#eef2f4" stroke="#cfd6da"/><rect x="44" y="12" width="72" height="12" rx="3" fill="#3b3326"/><rect x="46" y="38" width="68" height="26" fill="#f4c84a"/><circle cx="80" cy="51" r="10" fill="#fff" stroke="#3b3326" stroke-width="1"/><path d="M80 44c-2.5 3-2.5 9 0 13c2.5-4 2.5-10 0-13z" fill="#e0a12a"/><path d="M80 44l-3-5M80 44v-6M80 44l3-5" stroke="#4f8a3a" stroke-width="1.2" fill="none"/><rect x="50" y="42" width="14" height="2" fill="#3b3326"/><rect x="96" y="42" width="14" height="2" fill="#3b3326"/><rect x="50" y="58" width="12" height="1.6" fill="#3b3326"/><rect x="98" y="58" width="12" height="1.6" fill="#3b3326"/></svg></div>`,
+ factory:()=>`<div class="ui" style="background:#dfeaf2"><svg viewBox="0 0 160 90" aria-hidden="true"><rect y="60" width="160" height="30" fill="#a7d38f"/><path d="M28 62L80 46L132 62L80 78Z" fill="#c9cdd3"/><path d="M28 62L80 78V56L28 40Z" fill="#f4f5f7"/><path d="M80 78L132 62V40L80 56Z" fill="#d9dce2"/><path d="M24 40L80 23L136 40L80 57Z" fill="#2f5fc4"/><path d="M24 40L80 57V60L24 43Z" fill="#244c9f"/><path d="M80 57L136 40V43L80 60Z" fill="#1d3f86"/>${[0,1,2,3,4].map(i=>{const x=33+i*9.5,y=49+(x-28)*.3077;return `<path d="M${x} ${y.toFixed(1)}l6 1.85v6l-6 -1.85z" fill="#7fc3e0"/>`}).join('')}<path d="M98 72.5l14 -4.3v-8l-14 4.3z" fill="#8a929c"/></svg></div>`,
+ plan:()=>`<div class="ui"><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#fff"/><rect x="8" y="8" width="144" height="74" fill="#f6f6f3" stroke="#2a2a2a" stroke-width="2"/><g stroke="#2a2a2a" stroke-width="1" fill="none"><path d="M8 38H30M36 38H40V8M8 60H30M36 60H40V82M120 8V14M120 22V34M120 40V52M120 58V70M120 76V82M120 28H152M120 46H152M120 64H152"/><path d="M30 38A6 6 0 0 0 36 32M30 60A6 6 0 0 1 36 66" stroke-width=".5"/></g><rect x="14" y="17" width="20" height="11" rx="2" fill="#d9d9d4"/>${[17,24,31].map(x=>chair(x,14)+chair(x,31)).join('')}<rect x="10" y="64" width="4" height="16" fill="#cfcfc9"/><circle cx="27" cy="72" r="4.5" fill="#d9d9d4"/>${chair(21,72)+chair(33,72)}${[[48,20],[70,20],[92,20],[48,54],[70,54],[92,54]].map(([x,y])=>desk(x,y)+desk(x,y+6.5)+chair(x+4,y-2)+chair(x+10,y-2)+chair(x+4,y+14)+chair(x+10,y+14)).join('')}<rect x="65" y="43" width="3" height="3" fill="#2a2a2a"/><rect x="87" y="43" width="3" height="3" fill="#2a2a2a"/>${[12,31,49,67].map(y=>desk(128,y,16)+chair(136,y+8.5)).join('')}</svg></div>`,
+ logo:()=>`<div class="ui"><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#fff"/><g stroke="#e3e5ea" stroke-width=".35">${Array.from({length:27},(_,i)=>`<path d="M${i*6+2} 0V90"/>`).join('')}${Array.from({length:15},(_,i)=>`<path d="M0 ${i*6+3}H160"/>`).join('')}</g><g fill="none" stroke="#b9c0cf" stroke-width=".5"><circle cx="80" cy="40" r="24"/><circle cx="80" cy="40" r="15"/><path d="M48 40H112M80 8V72M63 23L97 57M97 23L63 57"/></g><rect x="66" y="26" width="28" height="28" rx="8" fill="#132c54"/><rect x="72.5" y="32.5" width="15" height="15" rx="4" fill="none" stroke="#fff" stroke-width="2"/><rect x="58" y="76" width="44" height="3.6" rx="1.8" fill="#132c54"/></svg></div>`,
+ shirt:()=>`<div class="ui"><svg viewBox="0 0 160 90" aria-hidden="true"><rect width="160" height="90" fill="#f0f0ed"/><ellipse cx="80" cy="84" rx="34" ry="2.5" fill="#d9d9d4"/><path d="M67 10L55 14L40 27L47 40L55 35V82H105V35L113 40L120 27L105 14L93 10Q80 19 67 10Z" fill="#132c54"/><path d="M67 10L80 21L73 27ZM93 10L80 21L87 27Z" fill="#e8ebf2"/><rect x="78.7" y="21" width="2.6" height="14" fill="#0b1a33"/><circle cx="80" cy="25" r=".8" fill="#e8ebf2"/><circle cx="80" cy="31" r=".8" fill="#e8ebf2"/><rect x="90" y="36" width="9" height="5" rx="1.2" fill="#fff"/><path d="M40 27L47 40M120 27L113 40" stroke="#e8ebf2" stroke-width="1.6" fill="none"/></svg></div>`
+};
+
+
+// Thai text for every element marked data-i; English is read from the page itself
+const TH={
+ t_about:'ประวัติและประสบการณ์',t_proj:'ผลงาน',b_contact:'ติดต่อ',b_see:'ดูผลงาน',
+ p_lb:'โปรไฟล์ · เชียงใหม่',
+ p_h1:'ออกแบบระบบธุรกิจที่ซับซ้อน ให้<span class="rot" id="rot">ใช้งานง่าย</span>',
+ p_in:'UX/UI Designer ผู้ออกแบบซอฟต์แวร์องค์กร ทั้งระบบบัญชี ERP, ระบบบริหารดีลเลอร์ของ Mitsubishi Motors, ระบบ HRIS และพอร์ทัลของบริษัท ดูแลทุกโปรดักต์ตั้งแต่วิเคราะห์ Requirement จนส่งมอบงานให้ทีมพัฒนา และเขียนโค้ด Front-end ร่วมกับทีมได้ด้วย',
+ p_q:'ออกแบบทุกโปรดักต์ด้วยตัวเอง ตั้งแต่ Requirement แรก จนถึงตรวจหน้าจอที่พัฒนาเสร็จให้ตรงกับดีไซน์',
+ p_ow:'พร้อมทำงานแบบ Remote',
+ s_yrs:'ปี',s1:'ประสบการณ์ด้านการออกแบบ',s2:'โปรดักต์ที่ออกแบบคนเดียว',s3:'Variants ใน Component Library เดียว',s4:'ฟังก์ชันที่ออกแบบตรงกับ Dev Ticket',
+ k_lb:'ทักษะ',
+ k1h:'UX และโครงสร้างระบบ',k1:'<li>วิเคราะห์ Requirement</li><li>User Flow</li><li>Information Architecture</li><li>Wireframe</li><li>Workflow ตามสิทธิ์ผู้ใช้</li><li>Flow การอนุมัติ</li><li>รีวิวระบบเดิม</li>',
+ k2h:'UI และ Design System',k2:'<li>Component Library</li><li>Dashboard</li><li>ฟอร์มข้อมูลจำนวนมาก</li><li>Responsive Web</li><li>แอปมือถือ</li><li>แอปแท็บเล็ต</li><li>ธีมสว่างและธีมมืด</li>',
+ k3h:'Prototype และ Front-end',k3:'<li>Figma Prototype</li><li>Spec พร้อมคำอธิบาย</li><li>ส่งมอบงานให้ Dev</li><li>Design QA</li><li>HTML</li><li>SCSS</li><li>JavaScript</li><li>Angular</li><li>Vue.js</li><li>Bootstrap</li><li>WordPress</li>',
+ k4h:'เครื่องมือและ AI',k4:'<li>Figma</li><li>Figma Make</li><li>Adobe XD</li><li>Photoshop</li><li>Illustrator</li><li>Canva</li><li>SketchUp</li><li>ChatGPT</li><li>Claude</li><li>กระบวนการ ISO/IEC 29110</li>',
+ w_lb:'สิ่งที่ทำ',
+ w1h:'วิเคราะห์ Requirement',w1p:'ทำความเข้าใจ Requirement ร่วมกับทีม SA และ BC หรือคุยกับลูกค้าโดยตรง ก่อนเริ่มวาดหน้าจอแรก',
+ w2h:'Flow และ Information Architecture',w2p:'ออกแบบ User Flow, Flow สถานะตามบทบาท และขั้นตอนการอนุมัติ สำหรับระบบที่มีผู้ใช้หลายประเภท',
+ w3h:'Wireframe และ Prototype',w3p:'เริ่มจาก Wireframe แล้วต่อด้วย Prototype ใน Figma ที่คลิกได้จริงสำหรับรีวิว ใช้ Figma Make และเครื่องมือ AI ช่วยให้เร็วขึ้น',
+ w4h:'Design System',w4p:'สร้าง Component Library ใน Figma ที่มี Variants ครบทุกสถานะ และ Design System ที่อิง Bootstrap ใช้ร่วมกันหลายโปรดักต์',
+ w5h:'UI Design',w5p:'Dashboard ตาราง และฟอร์มข้อมูลจำนวนมากสำหรับเว็บ รวมถึงแอปมือถือและแท็บเล็ต ทั้งธีมสว่างและธีมมืด',
+ w6h:'ส่งมอบงานและ Design QA',w6p:'ออกแบบหน้าจอให้ตรงกับ Dev Ticket แล้วช่วยทีมพัฒนาเขียน HTML, Angular และ SCSS จนงานที่ออกมาตรงกับดีไซน์',
+ x_lb:'ประสบการณ์ทำงาน',x1d:'เม.ย. 2025 – ปัจจุบัน',x2d:'พ.ย. 2022 – มี.ค. 2025',
+ x_rl:'UX/UI Designer · กลุ่มบริษัทสหพัฒนพิบูล กรุงเทพฯ',
+ x1p1:'UX/UI Designer เพียงคนเดียวตั้งแต่ปี 2022 ดูแลโปรดักต์ทั้งเว็บ มือถือ และแท็บเล็ต ให้บริษัทในกลุ่มและลูกค้า ได้แก่ ระบบบัญชี ERP, ระบบบริหารดีลเลอร์ของ Mitsubishi Motors ประเทศไทยและกัมพูชา, ระบบ HRIS, พอร์ทัลของบริษัท, ระบบบริหารคดีความ และระบบ Single Sign-On',
+ x1p2:'แปลง Requirement จากทีม SA และ BC หรือจากลูกค้าโดยตรง ออกมาเป็น Flow, Wireframe, UI และ Prototype ดูแล Component Library ใน Figma ออกแบบหน้าจอให้ตรงกับ Dev Ticket และช่วยทีมพัฒนาเขียน UI ด้วย HTML, Angular และ SCSS นอกจากนี้ยังออกแบบและสร้างเว็บไซต์บริษัทด้วย WordPress',
+ x1tl:'โปรเจกต์ตั้งแต่ปี 2022',
+ x2p:'เริ่มงานในตำแหน่ง UX/UI Designer และย้ายมาที่ API ในเดือนเมษายน 2025 โดยนับอายุงานต่อเนื่องในตำแหน่งเดิม เมื่อกลุ่มบริษัทเปิดบริษัทใหม่',
+ x3h:'โปรเจกต์จบ มหาวิทยาลัยแม่โจ้',x3p:'พัฒนาส่วน Front-end ของระบบเว็บเพื่อประเมินพนักงาน ที่ช่วยวัดผลและส่งเสริมความร่วมมือภายในองค์กร ด้วย HTML, CSS, JavaScript และ Vue.js ผลงานได้ตีพิมพ์เป็นบทความและนำเสนอแบบโปสเตอร์ในงานประชุมวิชาการระดับชาติ วิทยาศาสตร์ เทคโนโลยีและนวัตกรรม ครั้งที่ 3 มหาวิทยาลัยแม่โจ้ เมื่อมีนาคม 2022',
+ x4d:'พ.ค. – มิ.ย. 2021',x4s:'2 เดือน',x4rl:'นักศึกษาฝึกงาน · Software Tester, UX/UI และกราฟิกดีไซน์',x4p:'ออกแบบ UI ระบบคลังข้อมูลด้านการบริหารงานบุคคลของสถาบันวิทยาลัยชุมชน โบรชัวร์ 4 หน้าและอินโฟกราฟิกขั้นตอนการทำงานให้สำนักงาน ก.ค.ศ. และโลโก้ร้านอาหาร พร้อมทำหน้าที่ทดสอบซอฟต์แวร์',
+ x5rl:'พนักงานอีเวนต์ (Part-time)',x5p:'ทำงานอีเวนต์แบบพาร์ตไทม์ระหว่างเรียน',
+ e_sch:'โรงเรียนยุพราชวิทยาลัย',e_sch2:'แผนการเรียนวิทย์–คณิต',e_sch3:'เชียงใหม่ · 2015 – 2017',
+ j_sh:'ผลงานช่วงเรียนและฝึกงาน',j_ssub:'ผลงานจากมหาวิทยาลัยแม่โจ้ และการฝึกงานที่ Sapphire Research and Development',
+ e_lb:'การศึกษาและใบรับรอง',e_ed:'การศึกษา',e_uni:'มหาวิทยาลัยแม่โจ้',e_deg:'วท.บ. วิทยาการคอมพิวเตอร์ คณะวิทยาศาสตร์',e_loc:'เชียงใหม่ · 2018 – 2022',
+ e_cert:'ใบรับรองและการอบรม',e_certd:'การออกแบบซอฟต์แวร์และระบบด้วย UX/UI ผ่านการอบรมและสอบได้ใบรับรอง',e_lang:'ภาษา',e_langs:'ไทย (ภาษาแม่), อังกฤษ',
+ c_h2:'มาทำให้ระบบถัดไปของคุณ <span>ใช้งานง่ายขึ้น</span>',c_mt:'พร้อมรับงาน UX/UI แบบ Remote เต็มเวลา อยู่ที่เชียงใหม่ ติดต่อทางอีเมลจะตอบกลับเร็วที่สุด',c_copy:'คัดลอกอีเมล',
+ j_h:'ผลงาน',j_sub:'ระบบองค์กรที่ออกแบบเองทั้งหมด ตั้งแต่ Requirement จนส่งมอบให้ทีมพัฒนา คลิกที่โปรเจกต์เพื่อดูรายละเอียดทั้งหมด',
+ j_note:'ภาพทั้งหมดมาจากไฟล์งานใน Figma และแฟ้มผลงาน ส่วนผังห้องสำนักงานและเสื้อบริษัทแสดงเป็นภาพจำลองแบบย่อ',j_bh:'แบรนด์ สิ่งพิมพ์ และพื้นที่',j_bsub:'โลโก้ บรรจุภัณฑ์ เสื้อ และการออกแบบพื้นที่แบบ 3D',
+ f_loc:'© 2026 Siripim Mordu · เชียงใหม่',f_top:'กลับด้านบน',
+ l_prev:'← ก่อนหน้า',l_next:'ถัดไป →',l_hint:'กด Esc หรือคลิกด้านนอกเพื่อปิด'
+};
+const UI={
+ en:{all:'All',did:'What I did',na:'Not added yet',labels:['Email','Phone','LinkedIn'],yr:n=>n+' yr'+(n>1?'s':''),mo:n=>n+' mo'+(n>1?'s':''),rot:['simple to use','clear at a glance','easy to build'],zoom:'View case study:',copied:'Email copied',top:'Back to top',close:'Close'},
+ th:{all:'ทั้งหมด',did:'สิ่งที่ทำ',na:'ยังไม่ได้เพิ่ม',labels:['อีเมล','โทรศัพท์','LinkedIn'],yr:n=>n+' ปี',mo:n=>n+' เดือน',rot:['ใช้งานง่าย','เข้าใจได้ทันที','พัฒนาต่อได้ง่าย'],zoom:'ดูรายละเอียดโปรเจกต์:',copied:'คัดลอกแล้ว',top:'กลับด้านบน',close:'ปิด'}
+};
+const CAT={erp:{en:'ERP',th:'ERP',h:'#6d5bd0'},auto:{en:'Automotive',th:'ยานยนต์',h:'#2e6fca'},work:{en:'Workplace',th:'ระบบในองค์กร',h:'#12916a'},pm:{en:'Project tools',th:'บริหารโปรเจกต์',h:'#c0446f'},web:{en:'Web',th:'เว็บไซต์',h:'#3a5fae'},brand:{en:'Brand & space',th:'แบรนด์และพื้นที่',h:'#c47a1c'},stu:{en:'University',th:'มหาวิทยาลัย',h:'#9a7bd0'},intern:{en:'Internship',th:'ฝึกงาน',h:'#d08a3a'}};
+const P=[
+ {id:'erp',k:['dash'],c:'erp',n:'ERP Account',t:'Cloud accounting system',pl:'Web, Installable app',f:[['16','Modules'],['600+','Component variants']],s:'An accounting ERP designed end to end, with an executive dashboard and its own component library.',p:['Designed 16 modules: sales and receivables, purchasing and payables, receipts and payments, expenses, inventory, payroll, petty cash, advances, fixed assets, general ledger and reports.','Built the executive dashboard: pending-approval counters, a monthly financial summary, a sales-vs-expense chart and receivables aging.','Created the Figma component library: inputs, date and time pickers, dropdowns, buttons, navigation and icons.'],
+  th:{t:'ระบบบัญชีบนคลาวด์',pl:'เว็บ, ติดตั้งเป็นแอปได้',f:['โมดูล','Component Variants'],s:'ระบบบัญชี ERP ที่ออกแบบครบทั้งระบบ พร้อม Dashboard สำหรับผู้บริหาร และ Component Library ของตัวเอง',p:['ออกแบบ 16 โมดูล ได้แก่ ขายและลูกหนี้ ซื้อและเจ้าหนี้ รับและจ่ายเงิน ค่าใช้จ่าย สินค้าคงคลัง เงินเดือน เงินสดย่อย เงินทดรอง สินทรัพย์ถาวร บัญชีแยกประเภท และรายงาน','ออกแบบ Dashboard ผู้บริหาร: ตัวนับรายการรออนุมัติ สรุปการเงินรายเดือน กราฟเทียบยอดขายกับค่าใช้จ่าย และอายุลูกหนี้','สร้าง Component Library ใน Figma: Input, Date/Time Picker, Dropdown, ปุ่ม, Navigation และไอคอน']}},
+ {id:'mmth',k:['kanban'],c:'auto',n:'MMTH dealer system',t:'Mitsubishi Motors Thailand · Dealer Management System',pl:'Web',f:[['3','Workspace views']],s:'A redesign of the legacy dealer system, with a new Job to Do workspace and an AI assistant.',p:['Reviewed the legacy system and documented its usability problems, such as 4-level hover menus that break on touch screens.','Redesigned the Job to Do workspace with table, grid and Kanban views.','Designed role-based status flows for sales staff and managers, drag-and-drop rules with approval dialogs, and pinned menus.','Designed an AI Assistant chat that answers questions on hot jobs, monthly sales and vehicle stock.'],
+  th:{n:'ระบบดีลเลอร์ MMTH',t:'Mitsubishi Motors ประเทศไทย · ระบบบริหารดีลเลอร์',pl:'เว็บ',f:['มุมมองการทำงาน'],s:'รีดีไซน์ระบบดีลเลอร์เดิม พร้อมหน้า Job to Do แบบใหม่ และ AI Assistant',p:['รีวิวระบบเดิมและสรุปปัญหาการใช้งาน เช่น เมนู Hover 4 ชั้นที่ใช้กับจอสัมผัสไม่ได้','รีดีไซน์หน้า Job to Do ให้ดูได้ทั้งแบบตาราง กริด และ Kanban','ออกแบบ Flow สถานะตามบทบาทของพนักงานขายและผู้จัดการ กฎการลากวางพร้อม Dialog อนุมัติ และเมนูปักหมุด','ออกแบบแชต AI Assistant ที่ตอบคำถามเรื่อง Hot Job ยอดขายรายเดือน และสต็อกรถ']}},
+ {id:'dms',k:['form'],c:'auto',n:'New DMS',t:'Hino truck dealers · Dealer system spec for developers',pl:'Web',f:[['45+','Functions']],s:'Every function designed to match a development ticket, so developers build straight from Figma.',p:['CRM: customers, test-drive booking, follow-up and prospect transfer.','Vehicle sales: quotation, booking, delivery and fleet.','Stock and purchasing, receivables, payables and general ledger.'],
+  th:{t:'ดีลเลอร์รถบรรทุกฮีโน่ · สเปกระบบดีลเลอร์สำหรับทีมพัฒนา',pl:'เว็บ',f:['ฟังก์ชัน'],s:'ทุกฟังก์ชันออกแบบให้ตรงกับ Dev Ticket ทีมพัฒนาจึงสร้างได้จาก Figma ทันที',p:['CRM: ข้อมูลลูกค้า จองทดลองขับ ติดตามลูกค้า และโอนย้ายลูกค้ามุ่งหวัง','ขายรถ: ใบเสนอราคา การจอง การส่งมอบ และ Fleet','สต็อกและจัดซื้อ ลูกหนี้ เจ้าหนี้ และบัญชีแยกประเภท']}},
+ {id:'mmkh',k:['mobile','tablet'],c:'auto',n:'Mitsubishi Motors Cambodia',t:'Sales and Service apps',pl:'Mobile, Tablet',f:[['2','Apps']],s:'Showroom sales on mobile and service work on tablet, from wireframes to prototypes.',p:['Sales app for mobile, built around showroom sales workflows.','Service app for tablet, built around service workflows.','Delivered wireframes, redesigned screens and prototypes for both apps.'],
+  th:{t:'แอปฝ่ายขายและฝ่ายบริการ',pl:'มือถือ, แท็บเล็ต',f:['แอป'],s:'แอปฝ่ายขายในโชว์รูมบนมือถือ และแอปงานบริการบนแท็บเล็ต ตั้งแต่ Wireframe จนถึง Prototype',p:['แอปฝ่ายขายบนมือถือ ออกแบบตาม Workflow การขายในโชว์รูม','แอปฝ่ายบริการบนแท็บเล็ต ออกแบบตาม Workflow งานบริการ','ส่งมอบ Wireframe หน้าจอที่รีดีไซน์ และ Prototype ของทั้งสองแอป']}},
+ {id:'apiwork',k:['burn'],c:'pm',n:'API Work',t:'Scrum and Kanban project management platform',pl:'Web, Mobile, Light and dark mode',f:[['8','User areas'],['2','Themes']],s:'Backlog, sprint planning, burndown and releases for every role on a Scrum team.',p:['Designed the UI for members, Product Owners and Scrum Masters, project settings, executives and PMO, admin, and mobile.','Backlog, sprint planning with team capacity, burndown charts and releases.','Every screen in light and dark mode, on one shared UI standard for controls, type and spacing.'],
+  th:{t:'แพลตฟอร์มบริหารโปรเจกต์แบบ Scrum และ Kanban',pl:'เว็บ, มือถือ, โหมดสว่างและมืด',f:['กลุ่มผู้ใช้','ธีม'],s:'Backlog, Sprint Planning, Burndown และ Release สำหรับทุกบทบาทในทีม Scrum',p:['ออกแบบ UI สำหรับสมาชิกทีม, Product Owner และ Scrum Master, การตั้งค่าโปรเจกต์, ผู้บริหารและ PMO, ผู้ดูแลระบบ และมือถือ','Backlog, Sprint Planning ตามกำลังคนของทีม, กราฟ Burndown และ Release','ทุกหน้าจอมีทั้งโหมดสว่างและโหมดมืด ใช้มาตรฐาน UI เดียวกันทั้งปุ่ม ตัวอักษร และระยะห่าง']}},
+ {id:'hr',k:['links'],c:'work',n:'HR and employee services',t:'HRIS, e-Card, Single Sign-On and API Portal',pl:'Web, Mobile',f:[['4','Products']],s:'Employee tools and a link portal with role-based permissions and per-user access checks.',p:['HRIS for users and admins, e-Card digital business cards, and Single Sign-On for web and mobile.','API Portal: a link hub with role-based permissions, per-user access checks, a change log, and light and dark mode.','Designed the employee home as one page focused on links, with a notification bell for request statuses; admins can preview what any user will see before changing their access.'],
+  th:{n:'ระบบ HR และบริการพนักงาน',pl:'เว็บ, มือถือ',f:['โปรดักต์'],s:'เครื่องมือสำหรับพนักงาน และพอร์ทัลรวมลิงก์ที่กำหนดสิทธิ์ได้ตามบทบาทและรายบุคคล',p:['HRIS สำหรับผู้ใช้และผู้ดูแล, นามบัตรดิจิทัล e-Card และ Single Sign-On ทั้งเว็บและมือถือ','API Portal: ศูนย์รวมลิงก์ที่กำหนดสิทธิ์ตามบทบาท ตรวจสิทธิ์รายบุคคล มีประวัติการแก้ไข และมีโหมดสว่างและมืด','ออกแบบหน้าแรกของพนักงานเป็นหน้าเดียวที่เน้นลิงก์ มีกระดิ่งแจ้งสถานะคำขอ และผู้ดูแลดูตัวอย่างหน้าจอของผู้ใช้แต่ละคนได้ก่อนเปลี่ยนสิทธิ์']}},
+ {id:'spc',k:['table'],c:'work',n:'Saha Pathanapibul projects',t:'Intranet, legal, booking and name card apps',pl:'Web',f:[['5','Apps']],s:'Workplace apps for the group, from the intranet to legal case management.',p:['MY SPC intranet: news, calendar, employee directory and app links.','SPC Legal: case and contract management for lawsuits, debt repayment, legal expenses and reports.','Meeting Room Booking, SPC Digital Name Card and the GREEN PLEASE web app.'],
+  th:{n:'โปรเจกต์ของสหพัฒนพิบูล',t:'อินทราเน็ต ระบบกฎหมาย จองห้องประชุม และนามบัตรดิจิทัล',pl:'เว็บ',f:['แอป'],s:'แอปใช้งานภายในองค์กรของกลุ่มบริษัท ตั้งแต่อินทราเน็ตไปจนถึงระบบบริหารคดีความ',p:['อินทราเน็ต MY SPC: ข่าวสาร ปฏิทิน รายชื่อพนักงาน และลิงก์แอป','SPC Legal: ระบบบริหารคดีและสัญญา ครอบคลุมคดีความ การชำระหนี้ ค่าใช้จ่ายทางกฎหมาย และรายงาน','ระบบจองห้องประชุม, SPC Digital Name Card และเว็บแอป GREEN PLEASE']}},
+ {id:'site',k:['site'],c:'web',n:'Company website',t:'Designed and built on WordPress',pl:'Web, WordPress',s:'The company website, designed and then built by me on WordPress.',urls:[['Visit site','https://api-soft.in.th/']],p:['Designed the company website and built it myself on WordPress.','The same hands-on front-end work I do every day: helping developers build UI in HTML, Angular and SCSS, and checking it against the design.'],
+  th:{n:'เว็บไซต์บริษัท',urls:[['เปิดเว็บไซต์','https://api-soft.in.th/']],t:'ออกแบบและสร้างด้วย WordPress',pl:'เว็บ, WordPress',s:'เว็บไซต์ของบริษัท ออกแบบเองและสร้างเองด้วย WordPress',p:['ออกแบบเว็บไซต์บริษัทและลงมือสร้างเองบน WordPress','ใช้ทักษะ Front-end แบบเดียวกับที่ใช้ทุกวัน คือช่วยทีมพัฒนาเขียน UI ด้วย HTML, Angular และ SCSS และตรวจให้ตรงกับดีไซน์']}}
+];
+const S=[
+ {id:'grad',k:['grad'],c:'stu',n:'Employee assessment system',t:'Graduation project · Maejo University · 2021–2022',pl:'Web, Vue.js, Published paper',f:[['9','Screens'],['360°','Peer assessment']],s:'A web system where colleagues rate each other, to measure and encourage collaboration inside an organization.',p:['Built the front end: sign-in, home, profile, peer rating with stars and comments, a radar chart of each person\'s scores, scoreboards, search, and admin pages for users and scores.','Developed with HTML, CSS, JavaScript and Vue.js.','Published in the proceedings of the 3rd National Conference on Science, Technology and Innovation, and presented as a poster in March 2022.'],
+  th:{n:'ระบบประเมินพนักงาน',t:'โปรเจกต์จบ · มหาวิทยาลัยแม่โจ้ · 2021–2022',pl:'เว็บ, Vue.js, ตีพิมพ์บทความ',f:['หน้าจอ','ประเมินรอบทิศ'],s:'ระบบเว็บที่ให้เพื่อนร่วมงานประเมินกันและกัน เพื่อวัดผลและส่งเสริมความร่วมมือภายในองค์กร',p:['พัฒนาส่วน Front-end: หน้าเข้าสู่ระบบ หน้าแรก โปรไฟล์ การให้คะแนนเพื่อนร่วมงานด้วยดาวและความคิดเห็น กราฟเรดาร์คะแนนของแต่ละคน ตารางคะแนน การค้นหา และหน้าผู้ดูแลสำหรับจัดการผู้ใช้และคะแนน','พัฒนาด้วย HTML, CSS, JavaScript และ Vue.js','ตีพิมพ์ในรายงานสืบเนื่องงานประชุมวิชาการระดับชาติ วิทยาศาสตร์ เทคโนโลยีและนวัตกรรม ครั้งที่ 3 และนำเสนอแบบโปสเตอร์เมื่อมีนาคม 2022']}},
+ {id:'dw',k:['dw'],c:'intern',n:'Personnel data warehouse',t:'Internship · Institute of Community Colleges · 2021',pl:'Web',f:[['2','Layout options']],s:'UI for a data warehouse that manages staff records across community colleges.',p:['Designed the sign-in page and the main workspace, with a module menu for personnel records, salary steps, royal decorations, academic standing, leave, time records and e-petitions.','Designed the data tables for system settings, in two layout options for the main page.'],
+  th:{n:'ระบบคลังข้อมูลด้านการบริหารงานบุคคล',t:'ฝึกงาน · สถาบันวิทยาลัยชุมชน · 2021',pl:'เว็บ',f:['แบบเลย์เอาต์'],s:'UI ของระบบคลังข้อมูลสำหรับบริหารงานบุคคลของวิทยาลัยชุมชน',p:['ออกแบบหน้าเข้าสู่ระบบและหน้าทำงานหลัก มีเมนูโมดูล ทะเบียนประวัติ เลื่อนเงินเดือน เครื่องราชฯ วิทยฐานะ การลา เวลาปฏิบัติราชการ และคำร้องอิเล็กทรอนิกส์','ออกแบบตารางข้อมูลการตั้งค่าระบบ พร้อมหน้าหลัก 2 แบบให้เลือก']}},
+ {id:'otepc',k:['broch'],c:'intern',n:'OTEPC brochure and infographics',t:'Internship · Office of the Teacher Civil Service Commission · 2021',pl:'Print, Infographic',f:[['4','Brochure pages'],['3','Infographic layouts']],s:'Print and online pieces that explain the teacher records system and how to request a certified copy of a record.',p:['Designed a 4-page brochure on the teacher and educational personnel records system: background, system parts, registration steps and expected benefits.','Designed an infographic on the steps to request a copy of the ก.ค.ศ. 16 record, in two portrait layouts and one landscape layout.'],
+  th:{n:'โบรชัวร์และอินโฟกราฟิก ก.ค.ศ.',t:'ฝึกงาน · สำนักงาน ก.ค.ศ. · 2021',pl:'สิ่งพิมพ์, อินโฟกราฟิก',f:['หน้าโบรชัวร์','แบบอินโฟกราฟิก'],s:'สื่อสิ่งพิมพ์และออนไลน์ที่อธิบายระบบทะเบียนประวัติข้าราชการครู และขั้นตอนการขอคัดสำเนาทะเบียนประวัติ',p:['ออกแบบโบรชัวร์ 4 หน้า เรื่องระบบทะเบียนประวัติข้าราชการครูและบุคลากรทางการศึกษา ทั้งความเป็นมา องค์ประกอบระบบ ขั้นตอนการลงทะเบียน และประโยชน์ที่คาดว่าจะได้รับ','ออกแบบอินโฟกราฟิกขั้นตอนการคัดสำเนา ก.ค.ศ. 16 แนวตั้ง 2 แบบ และแนวนอน 1 แบบ']}},
+ {id:'book',k:['book1','book2'],c:'stu',n:'Book rental and shop app',t:'Group project · Maejo University',pl:'Mobile, Adobe XD',s:'A mobile app to rent and buy books, from sign-in to order tracking.',p:['Designed the product architecture and screens in Adobe XD: splash, sign-in with social accounts, home, promotions, book details, cart, checkout and order status.','Also took part in coding the app.'],
+  th:{n:'แอปเช่าและซื้อหนังสือ',t:'งานกลุ่ม · มหาวิทยาลัยแม่โจ้',pl:'มือถือ, Adobe XD',s:'แอปมือถือสำหรับเช่าและซื้อหนังสือ ตั้งแต่เข้าสู่ระบบจนถึงติดตามคำสั่งซื้อ',p:['ออกแบบโครงสร้างโปรดักต์และหน้าจอใน Adobe XD: Splash เข้าสู่ระบบด้วยบัญชีโซเชียล หน้าแรก โปรโมชัน รายละเอียดหนังสือ ตะกร้า ชำระเงิน และสถานะคำสั่งซื้อ','ร่วมเขียนโค้ดพัฒนาแอปด้วย']}},
+ {id:'hotel',k:['hotel'],c:'stu',n:'LYNN Hotel website',t:'Group project · Hotel reservation system',pl:'Web, Front-end',s:'The front end of a hotel reservation system for a beach-front hotel.',p:['Designed and built the front-end website of the group\'s hotel reservation system.'],urls:[['Visit site','https://front-hotel313-343.web.app/']],
+  th:{n:'เว็บไซต์ LYNN Hotel',t:'งานกลุ่ม · ระบบจองห้องพักโรงแรม',pl:'เว็บ, Front-end',s:'ส่วน Front-end ของระบบจองห้องพักโรงแรมริมชายหาด',p:['ออกแบบและพัฒนาเว็บไซต์ฝั่ง Front-end ของระบบจองห้องพักโรงแรมในงานกลุ่ม'],urls:[['เปิดเว็บไซต์','https://front-hotel313-343.web.app/']]}},
+ {id:'webs',k:['prof'],c:'stu',n:'Profile and class websites',t:'Course projects · Maejo University',pl:'Web, Firebase',s:'Two websites designed and built for computer science courses.',p:['A personal profile website covering history, education, skills and activities such as ComCamp.','A class website with a sidebar menu and a welcome page for classmates (CS313 project).'],urls:[['Profile site','https://profile-siripim.web.app/']],
+  th:{n:'เว็บไซต์โปรไฟล์และเว็บไซต์ห้องเรียน',t:'งานในรายวิชา · มหาวิทยาลัยแม่โจ้',pl:'เว็บ, Firebase',s:'เว็บไซต์ 2 ชิ้นที่ออกแบบและพัฒนาในรายวิชาวิทยาการคอมพิวเตอร์',p:['เว็บไซต์โปรไฟล์ส่วนตัว มีประวัติ การศึกษา ทักษะ และกิจกรรม เช่น ComCamp','เว็บไซต์ของห้องเรียน มีเมนูด้านข้างและหน้าต้อนรับเพื่อนในห้อง (โปรเจกต์ CS313)'],urls:[['เปิดเว็บโปรไฟล์','https://profile-siripim.web.app/']]}}
+];
+const B=[
+ {id:'office',k:['plan'],c:'brand',n:'Office floor plan',t:'Room layout and 3D model in SketchUp',pl:'SketchUp, 3D model',s:'Floor plan and 3D model of a company office, from work areas to the pantry.',p:['Planned the office layout and built it as a 3D model in SketchUp.','Work areas, a meeting area with a TV and whiteboard, and a pantry with a coffee machine and fridge.','Real fittings in the model, such as fire-rated glazed doors and office chairs.'],
+  th:{n:'แปลนผังห้องสำนักงาน',t:'ผังห้องและโมเดล 3D ใน SketchUp',pl:'SketchUp, โมเดล 3D',s:'แปลนและโมเดล 3D ของห้องสำนักงาน ตั้งแต่พื้นที่ทำงานจนถึงแพนทรี',p:['วางผังห้องสำนักงานและขึ้นโมเดล 3D ใน SketchUp','มีพื้นที่ทำงาน มุมประชุมพร้อมทีวีและไวต์บอร์ด และแพนทรีพร้อมเครื่องชงกาแฟและตู้เย็น','ใส่อุปกรณ์จริงในโมเดล เช่น ประตูกระจกทนไฟ และเก้าอี้สำนักงาน']}},
+ {id:'logo',k:['logo'],c:'brand',n:'Company logo',t:'Logo design',pl:'Brand identity',s:'The logo for Always Pioneering Innovation, used on the website, apps and e-Card.',p:['Designed the company logo.'],
+  th:{n:'โลโก้บริษัท',t:'ออกแบบโลโก้',pl:'แบรนด์',s:'โลโก้ของ Always Pioneering Innovation ที่ใช้บนเว็บไซต์ แอป และ e-Card',p:['ออกแบบโลโก้บริษัท']}},
+ {id:'shirt',k:['shirt'],c:'brand',n:'Company shirt',t:'Apparel design',pl:'Apparel, Brand',s:'Shirt design for the company.',p:['Designed the company shirt.'],
+  th:{n:'เสื้อบริษัท',t:'ออกแบบเสื้อ',pl:'เสื้อ, แบรนด์',s:'ออกแบบเสื้อให้บริษัท',p:['ออกแบบเสื้อบริษัท']}},
+ {id:'factory',k:['factory'],c:'brand',n:'Factory design and site layout',t:'3D model and site plan',pl:'3D model, Site plan',s:'A 3D factory building and a site layout placed on the real plot.',p:['Modelled the factory building in 3D, including the front elevation and roof.','Laid out the whole site on a satellite map: buildings, roads, parking and landscaping.'],
+  th:{n:'ออกแบบโรงงานและผังพื้นที่',t:'โมเดล 3D และผังบริเวณ',pl:'โมเดล 3D, ผังบริเวณ',s:'โมเดล 3D ของอาคารโรงงาน และผังบริเวณที่วางบนที่ดินจริง',p:['ขึ้นโมเดลอาคารโรงงานแบบ 3D รวมถึงรูปด้านหน้าและหลังคา','วางผังบริเวณทั้งหมดบนแผนที่ดาวเทียม ทั้งอาคาร ถนน ที่จอดรถ และภูมิทัศน์']}},
+ {id:'logos',k:['logos'],c:'brand',n:'Logo collection',t:'Freelance, internship and student work',pl:'Logo, Brand identity',f:[['9','Brands']],s:'Logos for a restaurant, a logistics company, a property company, food brands and online shops.',p:['Thai à la Cuisine restaurant (internship), Siam Speed Logistics Co., Ltd. and Triya Co., Ltd.','Homemade Egg Tarts, Nam Prik Kak Moo.com, a bakery, Everything Shop and Tofu Review.','A business card for Design Work.'],
+  th:{n:'รวมงานออกแบบโลโก้',t:'งานฟรีแลนซ์ ฝึกงาน และงานช่วงเรียน',pl:'โลโก้, แบรนด์',f:['แบรนด์'],s:'โลโก้ร้านอาหาร บริษัทขนส่ง บริษัทอสังหาฯ แบรนด์อาหาร และร้านค้าออนไลน์',p:['ร้านอาหาร Thai à la Cuisine (ฝึกงาน), บริษัท สยามสปีด โลจิสติกส์ จำกัด และบริษัท ไตรญา จำกัด','ทาร์ตไข่ โฮมเมด, น้ำพริกกากหมู.com, ร้านเบเกอรี่, Everything Shop และ Tofu Review','นามบัตรของ Design Work']}},
+ {id:'jar',k:['jar'],c:'brand',n:'Apply Naturally Scrub packaging',t:'Product label and jar design',pl:'Packaging, Print',s:'Packaging for a pineapple body scrub, from the logo to the jar.',p:['Designed the logo, the lid label, the side label with ingredients and directions, and a mock-up of the finished jar.'],
+  th:{n:'บรรจุภัณฑ์ Apply Naturally Scrub',t:'ออกแบบฉลากและกระปุก',pl:'บรรจุภัณฑ์, สิ่งพิมพ์',s:'บรรจุภัณฑ์สครับสับปะรด ตั้งแต่โลโก้ไปจนถึงกระปุก',p:['ออกแบบโลโก้ ฉลากฝากระปุก ฉลากด้านข้างพร้อมส่วนผสมและวิธีใช้ และภาพจำลองกระปุกสินค้า']}}
+];
+const ALL=P.concat(S,B);
+let lang='en';
+const tx=(p,key)=>lang==='th'&&p.th&&p.th[key]!=null?p.th[key]:p[key];
+const mocks=p=>`<div class="tw">${p.k.map(k=>M[k]()).join('')}</div>`;
+const IMG={
+ erp:[['erp_dash1','Executive dashboard','แดชบอร์ดผู้บริหาร'],['erp_dash2','Dashboard with the monthly table view','แดชบอร์ด มุมมองตารางรายเดือน'],['erp_qcreate','Create a quotation','สร้างใบเสนอราคา'],['erp_qview','Quotation details','รายละเอียดใบเสนอราคา'],['erp_login','Sign-in','หน้าเข้าสู่ระบบ']],
+ mmth:[['mmth_grid','Job to Do, Kanban view','Job to Do มุมมอง Kanban'],['mmth_table','Job to Do, table view','Job to Do มุมมองตาราง'],['mmth_tall','Job to Do, grouped by status','Job to Do แบ่งกลุ่มตามสถานะ'],['mmth_follow','Customer follow-up board','บอร์ดติดตามลูกค้า'],['mmth_ai','AI Assistant chat','แชต AI Assistant'],['mmth_login','Sign-in with system announcements','หน้าเข้าสู่ระบบพร้อมประกาศแจ้ง']],
+ dms:[['dms_login','Sign-in','หน้าเข้าสู่ระบบ'],['dms_sale','Quotation form','ฟอร์มใบเสนอราคา'],['dms_qlist','Sales documents with approve and reject','รายการเอกสารขาย อนุมัติและไม่อนุมัติ'],['dms_customer','Customer search','ค้นหาข้อมูลลูกค้า'],['dms_coa','Chart of accounts','ผังบัญชี'],['dms_menu','User account','บัญชีผู้ใช้']],
+ mmkh:[['kh_mobile','Sales app on mobile: home, prospects and follow-up','แอปฝ่ายขายบนมือถือ: หน้าแรก ลูกค้ามุ่งหวัง และการติดตาม'],['kh_tablet','Service app on tablet: customer details, maintenance and vehicle check','แอปฝ่ายบริการบนแท็บเล็ต: ข้อมูลลูกค้า งานบำรุงรักษา และการตรวจสภาพรถ']],
+ apiwork:[['aw_dash','Sprint dashboard with burndown and velocity','แดชบอร์ด Sprint พร้อม Burndown และ Velocity'],['aw_backlog','Product backlog','Product Backlog'],['aw_portfolio','Project portfolio for executives','ภาพรวมโปรเจกต์สำหรับผู้บริหาร'],['aw_roadmap','Roadmap','Roadmap'],['aw_mobile','Mobile: home, board and task','มือถือ: หน้าแรก บอร์ด และรายละเอียดงาน']],
+ hr:[['portal_links','API Portal: My Links','API Portal: My Links'],['portal_role','API Portal: role management','API Portal: จัดการ Role'],['sso','Single Sign-On','Single Sign-On'],['hr_mobile','HRIS mobile check-in and dashboard, and my e-Card','HRIS บนมือถือ: ลงเวลา แดชบอร์ด และ e-Card']],
+ spc:[['myspc','MY SPC intranet home','หน้าแรกอินทราเน็ต MY SPC'],['legal','SPC Legal dashboard','แดชบอร์ด SPC Legal'],['meeting','Meeting Room Booking landing page','หน้าแรกระบบจองห้องประชุม'],['green','GREEN PLEASE sustainability data','ข้อมูลความยั่งยืน GREEN PLEASE']],
+ site:[['site_hero','Home page','หน้าแรก'],['site_products','Products section','ส่วนผลิตภัณฑ์']],
+ grad:[['grad_home','Home page','หน้าแรก'],['grad_login','Sign-in','เข้าสู่ระบบ'],['grad_give_credit_mark','Rate a colleague with stars and a comment','ให้คะแนนเพื่อนร่วมงานด้วยดาวและความคิดเห็น'],['grad_point','Radar chart of a person\'s scores','กราฟเรดาร์คะแนนของแต่ละคน'],['grad_profile','Profile','โปรไฟล์'],['grad_scoreboard','Scoreboard','กระดานคะแนน'],['grad_search','Search','ค้นหา'],['grad_scoreboard_admin','Admin: scores','ผู้ดูแล: จัดการคะแนน'],['grad_edit_user_admin','Admin: users','ผู้ดูแล: จัดการผู้ใช้']],
+ dw:[['dw_main1','Main workspace, layout 1','หน้าหลัก แบบที่ 1'],['dw_main2','Main workspace, layout 2','หน้าหลัก แบบที่ 2'],['dw_login','Sign-in','หน้าเข้าสู่ระบบ']],
+ otepc:[['otepc_b2','Brochure: system parts','โบรชัวร์: องค์ประกอบของระบบ'],['otepc_b1','Brochure: background','โบรชัวร์: ความเป็นมา'],['otepc_b3','Brochure: registration steps','โบรชัวร์: ขั้นตอนการใช้งาน'],['otepc_b4','Brochure: expected benefits','โบรชัวร์: ประโยชน์ที่คาดว่าจะได้รับ'],['otepc_i1','Infographic, portrait layout 1','อินโฟกราฟิก แนวตั้ง แบบที่ 1'],['otepc_i2','Infographic, portrait layout 2','อินโฟกราฟิก แนวตั้ง แบบที่ 2'],['otepc_i3','Infographic, landscape layout','อินโฟกราฟิก แนวนอน']],
+ book:[['book_3','Home, promotions and book lists','หน้าแรก โปรโมชัน และรายการหนังสือ'],['book_1','Splash and sign-in','หน้าเปิดแอปและเข้าสู่ระบบ'],['book_2','Sign-up and password reset','สมัครสมาชิกและตั้งรหัสผ่านใหม่'],['book_4','Help, rentals and bookings','ศูนย์ช่วยเหลือ รายการเช่าซื้อ และรายการจอง'],['book_5','Cart, checkout and delivery status','รถเข็น สั่งซื้อ และสถานะการจัดส่ง']],
+ hotel:[['hotel_1','Hotel home page','หน้าแรกเว็บไซต์โรงแรม']],
+ webs:[['webs_profile','Personal profile website','เว็บไซต์โปรไฟล์ส่วนตัว'],['webs_class','Class website (CS313)','เว็บไซต์ห้องเรียน (CS313)']],
+ logo:[['apilogo','Always Pioneering Innovation logo, on light and dark','โลโก้ Always Pioneering Innovation บนพื้นสว่างและพื้นเข้ม']],
+ factory:[['factory_1','Factory building, 3D model','อาคารโรงงาน โมเดล 3D'],['factory_2','Front elevation','ด้านหน้าอาคาร'],['factory_3','Site layout on the satellite map','ผังโครงการบนแผนที่ดาวเทียม']],
+ logos:[['logos_grid','Selected logos','โลโก้ที่คัดมา'],['logo_lacuisine_set','Thai à la Cuisine, colour options','Thai à la Cuisine หลายเวอร์ชันสี'],['logo_lacuisine','Thai à la Cuisine','Thai à la Cuisine'],['logo_ssl','Siam Speed Logistics','Siam Speed Logistics'],['logo_ssl2','Siam Speed Logistics, wide version','Siam Speed Logistics แบบแนวนอน'],['logo_triya','Triya Co., Ltd.','Triya Co., Ltd.'],['logo_eggtart','Homemade Egg Tarts','ทาร์ตไข่ โฮมเมด'],['logo_namprik','Nam Prik Kak Moo.com','น้ำพริกกากหมู.com'],['logo_bakery','Bakery','เบเกอรี่'],['logo_everything','Everything Shop','Everything Shop'],['logo_tofu','Tofu Review','เต้าหู้ขาวรีวิว'],['logo_designwork','Design Work business card','นามบัตร Design Work']],
+ jar:[['jar_1','Jar and labels','กระปุกและฉลาก'],['jar_2','Lid label','ฉลากฝากระปุก'],['jar_3','Logo','โลโก้'],['jar_4','Front label','ฉลากด้านหน้า'],['jar_5','Ingredients and directions','ส่วนผสมและวิธีใช้']],
+};
+const cap=x=>x[lang==='th'?2:1];
+const thumb=p=>{const g=IMG[p.id];return g?`<div class="shot"><img src="img/${g[0][0]}-t.webp" alt="${cap(g[0])}" width="800" height="500" loading="lazy" decoding="async"></div>`:mocks(p)};
+const gal=(p,j=0)=>{const g=IMG[p.id];return `<figure class="gm"><a id="gma" href="img/${g[j][0]}.webp" target="_blank" rel="noopener" title="${lang==='th'?'เปิดภาพขนาดเต็ม':'Open full size'}"><img id="gmi" src="img/${g[j][0]}.webp" alt="${cap(g[j])}"></a><figcaption id="gmc">${g.length>1?(j+1)+' / '+g.length+' · ':''}${cap(g[j])}</figcaption></figure>${g.length>1?`<div class="gt">${g.map((x,i)=>`<button type="button" data-g="${i}" aria-pressed="${i===j}" aria-label="${cap(x)}"><img src="img/${x[0]}.webp" alt="" decoding="async"></button>`).join('')}</div>`:''}`};
+const CS={"erp": {"en": {"client": "In-house product", "role": "UX/UI Designer, sole designer", "team": "SA, BC and developers", "resp": ["Requirement analysis", "User flows", "Wireframes", "UI design", "Design system", "Prototypes", "Developer handoff", "Design QA"], "ov": "ERP Account is a cloud accounting system that covers a company's whole accounting cycle, from quotations and invoices to payroll, fixed assets and the general ledger. I designed it end to end as the only designer, on a Figma component library built for it.", "focus": "Designing 16 modules that share the same documents, statuses and controls, so a user who learns one module can work in the next.", "goal": "One system for daily accounting documents, with a dashboard that shows executives what needs attention.", "ch": [["Many modules, one way of working", "Sales, purchasing, inventory, payroll and the ledger each have their own documents, but they share fields, actions and approval steps."], ["Documents that change status", "Every document moves through a set of statuses, mapped on their own page in Figma, and each screen has to show where a document stands."], ["The summary comes first", "Executives need to see what is waiting for approval and how the month is going before they open any document."]], "mods": [["Sales and receivables", ["Quotation", "Billing note", "Invoice", "Credit and debit notes", "Receipt and tax invoice", "Receivables setup"]], ["Purchasing and payables", ["Purchase request", "Purchase order", "Goods receipt", "Credit and debit notes", "Payables offset", "Payment and withholding tax"]], ["Inventory", ["Stock list", "Stock adjustment", "Stock count", "Warehouse transfer", "Opening balances", "Period close"]], ["Payroll", ["Employee list", "Salary settings", "Payroll processing", "Salary payment", "Employee income tax", "Provident fund"]], ["Cash and accounting", ["Expenses", "Petty cash", "Advances", "Journal and posting", "Period closing and VAT", "Fixed asset register", "Reports"]], ["Setup and master data", ["Company, documents and accounts", "Users and system", "Products and services", "Customers and vendors", "Units and warehouses"]]], "dec": [["One layout for every document", "Create, view and edit use the same layout across documents, with empty states and a confirmation dialog before anything is deleted."], ["A dashboard built for decisions", "Pending-approval counters, a monthly financial summary, a sales-versus-expense chart and receivables aging sit on one screen."], ["The component library came first", "Inputs, date and time pickers, dropdowns, buttons, navigation and icons, with 600+ variants, so every module is assembled from the same parts."], ["Review status on every page", "Each Figma page is marked done, in UI review or in review, so developers know which screens are final."]], "out": "16 modules designed on one component library with 600+ variants, ready for developers page by page."}, "th": {"client": "โปรดักต์ของบริษัท", "role": "UX/UI Designer (ออกแบบคนเดียว)", "team": "SA, BC และทีมพัฒนา", "resp": ["วิเคราะห์ Requirement", "User Flow", "Wireframe", "UI Design", "Design System", "Prototype", "ส่งมอบให้ทีมพัฒนา", "ตรวจงานให้ตรงดีไซน์"], "ov": "ERP Account คือระบบบัญชีบนคลาวด์ที่ครอบคลุมงานบัญชีทั้งวงจรของบริษัท ตั้งแต่ใบเสนอราคาและใบแจ้งหนี้ ไปจนถึงเงินเดือน ทะเบียนสินทรัพย์ และบัญชีแยกประเภท ออกแบบทั้งระบบด้วยตัวเองคนเดียว บน Component Library ใน Figma ที่สร้างขึ้นสำหรับระบบนี้", "focus": "ออกแบบ 16 โมดูลให้ใช้เอกสาร สถานะ และปุ่มควบคุมชุดเดียวกัน ผู้ใช้ที่เข้าใจโมดูลหนึ่งจึงใช้โมดูลถัดไปได้ทันที", "goal": "ให้งานเอกสารบัญชีประจำวันอยู่ในระบบเดียว และมีแดชบอร์ดที่บอกผู้บริหารว่าเรื่องไหนต้องจัดการ", "ch": [["หลายโมดูล แต่ต้องใช้งานแบบเดียวกัน", "งานขาย จัดซื้อ สินค้าคงคลัง เงินเดือน และบัญชีแยกประเภท มีเอกสารของตัวเอง แต่ใช้ฟิลด์ ปุ่ม และขั้นตอนอนุมัติร่วมกัน"], ["เอกสารที่เปลี่ยนสถานะ", "เอกสารทุกใบมีสถานะเป็นลำดับ ซึ่งกำหนดไว้ในหน้าของตัวเองใน Figma และทุกหน้าจอต้องบอกได้ว่าเอกสารอยู่ขั้นไหน"], ["ภาพรวมต้องมาก่อน", "ผู้บริหารต้องเห็นว่ามีอะไรรออนุมัติ และเดือนนี้เป็นอย่างไร ก่อนจะเปิดเอกสารใด ๆ"]], "mods": [["ขายและลูกหนี้", ["ใบเสนอราคา", "ใบวางบิล", "ใบแจ้งหนี้", "ใบลดหนี้และใบเพิ่มหนี้", "ใบเสร็จรับเงิน / ใบกำกับภาษี", "ตั้งลูกหนี้"]], ["ซื้อและเจ้าหนี้", ["ใบคำขอซื้อ", "ใบสั่งซื้อ", "ใบรับสินค้า", "ใบลดหนี้และใบเพิ่มหนี้", "ใบหักล้างเจ้าหนี้", "การจ่ายชำระและหัก ณ ที่จ่าย"]], ["สินค้าคงคลัง", ["รายการสินค้าคงคลัง", "ปรับปรุงสต็อก", "ตรวจนับสต็อก", "โอนย้ายคลัง", "นำเข้ายอดยกมา", "ปิดงวดสต็อก"]], ["เงินเดือน", ["รายชื่อพนักงาน", "ตั้งค่าเงินเดือน", "ประมวลผลเงินเดือน", "จ่ายเงินเดือน", "ภาษีเงินได้พนักงาน", "กองทุนสำรองเลี้ยงชีพ"]], ["เงินสดและบัญชี", ["ค่าใช้จ่าย", "เงินสดย่อย", "เงินทดรองจ่าย", "สมุดรายวันและผ่านบัญชี", "ปิดบัญชีและภาษีมูลค่าเพิ่ม", "ทะเบียนสินทรัพย์", "รายงาน"]], ["ตั้งค่าและข้อมูลหลัก", ["บริษัท เอกสาร และบัญชี", "ผู้ใช้งานและระบบ", "สินค้าและบริการ", "ลูกค้าและผู้จำหน่าย", "หน่วยนับและคลังสินค้า"]]], "dec": [["เลย์เอาต์เดียวสำหรับทุกเอกสาร", "หน้าสร้าง ดู และแก้ไขใช้เลย์เอาต์เดียวกันทุกเอกสาร มีหน้าว่าง (Empty State) และกล่องยืนยันก่อนลบ"], ["แดชบอร์ดที่ช่วยตัดสินใจ", "ตัวนับเอกสารรออนุมัติ สรุปการเงินรายเดือน กราฟยอดขายเทียบค่าใช้จ่าย และอายุลูกหนี้ อยู่ในหน้าจอเดียว"], ["ทำ Component Library ก่อน", "ช่องกรอกข้อมูล ตัวเลือกวันและเวลา Dropdown ปุ่ม เมนู และไอคอน รวม 600+ Variants ทุกโมดูลจึงประกอบจากชิ้นส่วนชุดเดียวกัน"], ["บอกสถานะการรีวิวทุกหน้า", "ทุกหน้าใน Figma ระบุว่าเสร็จแล้ว อยู่ระหว่าง UI Review หรือ In Review ทีมพัฒนาจึงรู้ว่าหน้าจอไหนใช้ได้แล้ว"]], "out": "ออกแบบครบ 16 โมดูลบน Component Library เดียวที่มี 600+ Variants พร้อมให้ทีมพัฒนาทำต่อทีละหน้า"}}, "mmth": {"en": {"client": "Mitsubishi Motors Thailand dealers", "role": "UX/UI Designer, sole designer", "team": "SA, BC and developers", "resp": ["Legacy system review", "Requirement analysis", "User flows", "Wireframes", "UI design", "Design system", "Prototypes", "Developer handoff", "Design QA"], "ov": "A redesign of the dealer management system used by Mitsubishi Motors Thailand dealers. I reviewed the legacy system, redesigned the daily workspace for sales staff and managers, and added an AI assistant.", "focus": "Turning the sales team's daily work into one Job to Do workspace that shows every job and its status at a glance.", "goal": "A system that is quicker to use on desktops and touch screens, for sales staff and managers alike.", "ch": [["Menus that break on touch", "The legacy system used hover menus four levels deep, which do not work on touch screens."], ["Different roles, different next steps", "Sales staff and managers act on the same job at different stages, so the statuses and actions depend on the role."]], "mods": [["Job to Do", ["Table, grid and Kanban views", "Status counters", "Search and filters", "Jobs grouped by status"]], ["Flows and approvals", ["Role-based status flows", "Drag-and-drop rules", "Approval dialogs"]], ["Sales follow-up", ["Customer follow-up board", "Booking (hold)"]], ["Assistant and support", ["AI Assistant chat", "Admin support chat"]], ["Sign-in", ["Staff and dealer sign-in", "Verification steps", "Error messages", "System announcements"]], ["Foundations", ["Colour foundations", "Pinned menus"]]], "dec": [["Three views of the same jobs", "A table for detail, a grid for scanning and a Kanban board for moving jobs between statuses."], ["Drag and drop with guard rails", "Moving a card follows the status rules, and steps that need approval open a confirmation dialog."], ["Pinned menus instead of deep hover menus", "Menus people use often can be pinned, so the main tasks are one click away on any screen."], ["Quick answers from an assistant", "The AI Assistant answers questions on hot jobs, monthly sales and vehicle stock, with quick-reply chips and a way to contact an admin."]], "out": "A redesigned workspace with three views, role-based flows, an AI assistant and a new sign-in, all on colour foundations made for the project."}, "th": {"client": "ดีลเลอร์ Mitsubishi Motors Thailand", "role": "UX/UI Designer (ออกแบบคนเดียว)", "team": "SA, BC และทีมพัฒนา", "resp": ["รีวิวระบบเดิม", "วิเคราะห์ Requirement", "User Flow", "Wireframe", "UI Design", "Design System", "Prototype", "ส่งมอบให้ทีมพัฒนา", "ตรวจงานให้ตรงดีไซน์"], "ov": "รีดีไซน์ระบบบริหารงานดีลเลอร์ที่ดีลเลอร์ของ Mitsubishi Motors Thailand ใช้งาน เริ่มจากรีวิวระบบเดิม แล้วออกแบบพื้นที่ทำงานประจำวันของพนักงานขายและผู้จัดการใหม่ พร้อมเพิ่ม AI Assistant", "focus": "รวมงานประจำวันของทีมขายไว้ในหน้า Job to Do หน้าเดียว ที่เห็นทุกงานและสถานะได้ในพริบตา", "goal": "ระบบที่ใช้งานได้เร็วขึ้น ทั้งบนคอมพิวเตอร์และจอสัมผัส สำหรับทั้งพนักงานขายและผู้จัดการ", "ch": [["เมนูที่ใช้บนจอสัมผัสไม่ได้", "ระบบเดิมใช้เมนูแบบ Hover ลึกถึง 4 ชั้น ซึ่งใช้งานบนจอสัมผัสไม่ได้"], ["บทบาทต่างกัน ขั้นตอนต่อไปก็ต่างกัน", "พนักงานขายและผู้จัดการทำงานกับงานเดียวกันคนละขั้น สถานะและปุ่มที่ใช้ได้จึงขึ้นกับบทบาท"]], "mods": [["Job to Do", ["มุมมองตาราง กริด และ Kanban", "ตัวนับตามสถานะ", "ค้นหาและตัวกรอง", "แบ่งกลุ่มงานตามสถานะ"]], ["Flow และการอนุมัติ", ["Status Flow ตามบทบาท", "กติกาการลากวาง", "กล่องยืนยันการอนุมัติ"]], ["ติดตามการขาย", ["บอร์ดติดตามลูกค้า", "ใบจอง (Hold)"]], ["ผู้ช่วยและการติดต่อ", ["แชต AI Assistant", "แชตติดต่อ Admin"]], ["เข้าสู่ระบบ", ["เข้าสู่ระบบสำหรับพนักงานและดีลเลอร์", "ขั้นตอนยืนยันตัวตน", "ข้อความแจ้งข้อผิดพลาด", "ประกาศแจ้งของระบบ"]], ["พื้นฐานดีไซน์", ["Color Foundations", "เมนูปักหมุด"]]], "dec": [["งานชุดเดียว ดูได้ 3 แบบ", "ตารางสำหรับดูรายละเอียด กริดสำหรับกวาดตาดู และ Kanban สำหรับย้ายงานระหว่างสถานะ"], ["ลากวางได้ แต่มีกติกา", "การย้ายการ์ดเป็นไปตามกติกาของสถานะ และขั้นที่ต้องอนุมัติจะมีกล่องยืนยันขึ้นมา"], ["เมนูปักหมุดแทนเมนู Hover หลายชั้น", "เมนูที่ใช้บ่อยปักหมุดไว้ได้ งานหลักจึงอยู่ห่างแค่คลิกเดียวจากทุกหน้า"], ["ถามแล้วได้คำตอบทันที", "AI Assistant ตอบเรื่องงาน HOT ยอดขายเดือนนี้ และสต็อกรถ มีปุ่มคำถามด่วน และช่องทางติดต่อ Admin"]], "out": "ได้พื้นที่ทำงานใหม่ที่ดูได้ 3 แบบ มี Flow ตามบทบาท AI Assistant และหน้าเข้าสู่ระบบใหม่ ทั้งหมดอยู่บน Color Foundations ที่ทำขึ้นสำหรับโปรเจกต์นี้"}}, "dms": {"en": {"client": "Hino truck dealers", "role": "UX/UI Designer, sole designer", "team": "SA, BC and developers", "resp": ["Requirement analysis", "User flows", "Wireframes", "UI design", "Design system", "Prototypes", "Developer handoff", "Design QA"], "ov": "New DMS is a dealer management system for Hino truck dealers. The Figma file is the specification developers build from: every function has its own page, named with its development ticket number.", "focus": "Designing 45+ functions so that each one matches a development ticket and can be built straight from Figma.", "goal": "Cover the dealer's whole workflow: customers, vehicle sales, stock, purchasing and accounting.", "ch": [["A specification, not just screens", "Developers build from the file, so each page holds the list, the form and every dialog of one function."], ["Forms with many fields", "Sales documents such as a quotation carry customer, vehicle, price, discount and registration fields that must stay easy to scan."]], "mods": [["CRM", ["Customers", "Test-drive booking", "Follow-up", "Prospect transfer"]], ["Vehicle sales", ["Quotation", "Booking", "Delivery", "Fleet"]], ["Stock and purchasing", ["Stock", "Purchasing"]], ["Accounting", ["Receivables", "Payables", "General ledger and chart of accounts"]], ["Sign-in and menu", ["Sign-in", "Forgot and reset password", "Branch selection", "User account"]]], "dec": [["One page per ticket", "Page names carry the ticket number, for example #149081 for the quotation, so design and development point to the same thing."], ["A list first, then the form", "Each function opens on a searchable list with create, approve and reject actions, then the form."], ["Related data in dialogs", "Customer screens open details such as address, occupation, sales activity and history in dialogs, without leaving the record."], ["Branch chosen at sign-in", "Users pick their branch when they sign in and can switch it from the top menu."]], "out": "45+ functions specified for development, from CRM to the general ledger."}, "th": {"client": "ดีลเลอร์รถบรรทุกฮีโน่", "role": "UX/UI Designer (ออกแบบคนเดียว)", "team": "SA, BC และทีมพัฒนา", "resp": ["วิเคราะห์ Requirement", "User Flow", "Wireframe", "UI Design", "Design System", "Prototype", "ส่งมอบให้ทีมพัฒนา", "ตรวจงานให้ตรงดีไซน์"], "ov": "New DMS คือระบบบริหารงานดีลเลอร์สำหรับดีลเลอร์รถบรรทุกฮีโน่ ไฟล์ Figma ทำหน้าที่เป็นสเปกที่ทีมพัฒนาใช้สร้างระบบ ทุกฟังก์ชันมีหน้าของตัวเอง และตั้งชื่อตามเลข Dev Ticket", "focus": "ออกแบบ 45+ ฟังก์ชันให้ตรงกับ Dev Ticket ทีละรายการ ทีมพัฒนาจึงสร้างได้จาก Figma ทันที", "goal": "ครอบคลุมงานทั้งหมดของดีลเลอร์ ทั้งลูกค้า การขายรถ สต็อก จัดซื้อ และบัญชี", "ch": [["เป็นสเปก ไม่ใช่แค่หน้าจอ", "ทีมพัฒนาสร้างระบบจากไฟล์นี้ แต่ละหน้าจึงมีทั้งรายการ ฟอร์ม และกล่องโต้ตอบทุกอันของฟังก์ชันนั้น"], ["ฟอร์มที่มีหลายฟิลด์", "เอกสารขายอย่างใบเสนอราคามีข้อมูลลูกค้า รถ ราคา ส่วนลด และทะเบียน ซึ่งต้องอ่านง่าย"]], "mods": [["CRM", ["ข้อมูลลูกค้า", "จองทดลองขับ", "ติดตามลูกค้า", "โอนย้ายลูกค้ามุ่งหวัง"]], ["ขายรถ", ["ใบเสนอราคา", "การจอง", "การส่งมอบ", "Fleet"]], ["สต็อกและจัดซื้อ", ["สต็อก", "จัดซื้อ"]], ["บัญชี", ["ลูกหนี้", "เจ้าหนี้", "บัญชีแยกประเภทและผังบัญชี"]], ["เข้าสู่ระบบและเมนู", ["เข้าสู่ระบบ", "ลืมและตั้งรหัสผ่านใหม่", "เลือกสาขา", "บัญชีผู้ใช้"]]], "dec": [["หนึ่งหน้าต่อหนึ่ง Ticket", "ชื่อหน้าใส่เลข Ticket ไว้ เช่น #149081 สำหรับใบเสนอราคา ดีไซน์และงานพัฒนาจึงอ้างถึงสิ่งเดียวกัน"], ["เริ่มจากรายการ แล้วจึงเป็นฟอร์ม", "ทุกฟังก์ชันเปิดมาที่รายการที่ค้นหาได้ พร้อมปุ่มสร้าง อนุมัติ และไม่อนุมัติ แล้วจึงเข้าสู่ฟอร์ม"], ["ข้อมูลที่เกี่ยวข้องอยู่ในกล่องโต้ตอบ", "หน้าลูกค้าเปิดรายละเอียดอย่างที่อยู่ อาชีพ กิจกรรมการขาย และประวัติในกล่องโต้ตอบ โดยไม่ต้องออกจากหน้าข้อมูล"], ["เลือกสาขาตอนเข้าสู่ระบบ", "ผู้ใช้เลือกสาขาตอนเข้าสู่ระบบ และเปลี่ยนสาขาได้จากเมนูด้านบน"]], "out": "สเปก 45+ ฟังก์ชันสำหรับทีมพัฒนา ตั้งแต่ CRM จนถึงบัญชีแยกประเภท"}}, "mmkh": {"en": {"client": "Mitsubishi Motors Cambodia", "role": "UX/UI Designer, sole designer", "team": "SA, BC and developers", "resp": ["Wireframes", "Screen specs", "UI design", "Redesign", "Prototypes", "Developer handoff"], "ov": "Two apps for Mitsubishi Motors Cambodia: a sales app on mobile for showroom staff, and a service app on tablet for the service centre. I took both from wireframes to screen specs and prototypes, and redesigned the screens of an earlier version.", "focus": "Fitting each app to where it is used: a phone in the showroom and a tablet at the service desk.", "goal": "Help sales staff follow up prospects, and help service staff check a car in step by step.", "ch": [["Two devices, two workflows", "Showroom sales happen on a phone; vehicle check-in happens on a tablet beside the car."], ["Clear sign-in rules", "The sales app follows the same account rules as the Thai dealer system: too many attempts, an expired user or password and an inactive account each get their own message."]], "mods": [["Sales app (mobile)", ["Welcome and sign-in", "Home with promotions and the day's prospects", "Prospect list and search", "Follow-up calendar", "Create a prospect: model and options"]], ["Service app (tablet)", ["Sign-in with error messages", "Find a car by licence plate", "Customer details, with or without appointment", "Service request: maintenance (PM) or general repair (GR)", "Interior check, including valuables", "Exterior check on a car diagram", "Additional checks"]], ["Deliverables", ["Wireframes", "Screen IDs", "Screen update, November 2023", "Prototypes"]]], "dec": [["A screen ID on every screen", "IDs such as SA-Login-01 and SA-Home-01 let the whole team refer to the same screen in specs and tickets."], ["Check-in as a sequence", "The service app shows the steps along the top: customer information, service request, interior check, exterior check."], ["Damage marked on the car", "For the exterior check, staff tap the spot on a car diagram where they find damage."]], "out": "Two apps delivered as wireframes, screen specs and prototypes, with a redesign of the earlier screens."}, "th": {"client": "Mitsubishi Motors Cambodia", "role": "UX/UI Designer (ออกแบบคนเดียว)", "team": "SA, BC และทีมพัฒนา", "resp": ["Wireframe", "Screen Spec", "UI Design", "รีดีไซน์", "Prototype", "ส่งมอบให้ทีมพัฒนา"], "ov": "แอป 2 ตัวสำหรับ Mitsubishi Motors Cambodia คือแอปฝ่ายขายบนมือถือสำหรับพนักงานในโชว์รูม และแอปฝ่ายบริการบนแท็บเล็ตสำหรับศูนย์บริการ ทำตั้งแต่ Wireframe ไปจนถึง Screen Spec และ Prototype และรีดีไซน์หน้าจอของเวอร์ชันก่อนหน้า", "focus": "ออกแบบแต่ละแอปให้เหมาะกับที่ที่ใช้งาน คือมือถือในโชว์รูม และแท็บเล็ตที่จุดรับรถ", "goal": "ช่วยพนักงานขายติดตามลูกค้ามุ่งหวัง และช่วยพนักงานบริการรับรถทีละขั้นตอน", "ch": [["สองอุปกรณ์ สองแบบการทำงาน", "การขายในโชว์รูมทำบนมือถือ ส่วนการรับรถเข้าศูนย์ทำบนแท็บเล็ตข้างตัวรถ"], ["กติกาการเข้าสู่ระบบที่ชัดเจน", "แอปฝ่ายขายใช้กติกาบัญชีผู้ใช้แบบเดียวกับระบบดีลเลอร์ในไทย ทั้งเข้าสู่ระบบผิดเกินกำหนด ผู้ใช้หรือรหัสผ่านหมดอายุ และบัญชีที่ปิดใช้งาน แต่ละกรณีมีข้อความของตัวเอง"]], "mods": [["แอปฝ่ายขาย (มือถือ)", ["หน้าต้อนรับและเข้าสู่ระบบ", "หน้าแรกพร้อมโปรโมชันและลูกค้ามุ่งหวังของวัน", "รายการและค้นหาลูกค้ามุ่งหวัง", "ปฏิทินติดตามลูกค้า", "สร้างลูกค้ามุ่งหวัง: เลือกรุ่นและออปชัน"]], ["แอปฝ่ายบริการ (แท็บเล็ต)", ["เข้าสู่ระบบพร้อมข้อความแจ้งข้อผิดพลาด", "ค้นหารถจากป้ายทะเบียน", "ข้อมูลลูกค้า ทั้งแบบนัดหมายและไม่ได้นัดหมาย", "แจ้งบริการ: บำรุงรักษา (PM) หรือซ่อมทั่วไป (GR)", "เช็คภายใน รวมถึงของมีค่า", "เช็คภายนอกบนภาพรถ", "เช็คสภาพเพิ่มเติม"]], ["สิ่งที่ส่งมอบ", ["Wireframe", "Screen ID", "อัปเดตหน้าจอ พฤศจิกายน 2023", "Prototype"]]], "dec": [["ทุกหน้าจอมี Screen ID", "รหัสอย่าง SA-Login-01 และ SA-Home-01 ทำให้ทั้งทีมอ้างถึงหน้าจอเดียวกันได้ ทั้งในสเปกและใน Ticket"], ["รับรถเป็นลำดับขั้น", "แอปฝ่ายบริการแสดงขั้นตอนไว้ด้านบน คือข้อมูลลูกค้า แจ้งบริการ เช็คภายใน และเช็คภายนอก"], ["ระบุจุดเสียหายบนภาพรถ", "ตอนเช็คภายนอก พนักงานแตะตรงจุดบนภาพรถที่พบความเสียหาย"]], "out": "ส่งมอบแอป 2 ตัวเป็น Wireframe, Screen Spec และ Prototype พร้อมรีดีไซน์หน้าจอเวอร์ชันก่อนหน้า"}}, "apiwork": {"en": {"client": "In-house product, Always Pioneering Innovation", "role": "UX/UI Designer, sole designer", "team": "SA, BC and developers", "resp": ["Requirement analysis", "User flows", "Wireframes", "UI design", "Design system", "Prototypes", "Developer handoff", "Design QA", "Light and dark themes"], "ov": "API Work is the company's platform for Scrum and Kanban projects. I designed it for every role on a team, from members to executives, in light and dark mode, with a mobile app.", "focus": "Giving each role the view it needs: the backlog and sprints for the team, the portfolio and workload for managers.", "goal": "Planning, sprints, releases and reporting in one place.", "ch": [["Eight areas in one product", "Members and viewers, Product Owners and Scrum Masters, project settings, executives and PMO, admin and mobile each need their own screens."], ["Two themes from one set of parts", "Every screen exists in light and dark mode, built from one component set."]], "mods": [["Product Owner and Scrum Master", ["Backlog", "Create epic", "Sprint capacity", "Start and close sprint", "Sprint report", "Dashboard", "Releases"]], ["Executives and PMO", ["Portfolio overview", "Projects and create project", "Workload", "Time report", "Roadmap", "Teams and positions", "KPI targets and recalculation"]], ["Everyone", ["Sign-in and home", "Profile", "Member and viewer screens", "Project settings", "Admin"]], ["Mobile", ["Home", "Board", "Task details and comments"]]], "dec": [["A dashboard per sprint", "Progress, story points, burndown and velocity charts, work by status and by person, and epic progress on one screen."], ["Capacity before commitment", "Sprint planning shows the team's capacity, so the sprint is filled to what the team can do."], ["Components in both themes", "Separate component pages for light and dark mode, plus a prototype page for review."]], "out": "Eight user areas designed, every screen in light and dark mode, plus a mobile app."}, "th": {"client": "โปรดักต์ของบริษัท Always Pioneering Innovation", "role": "UX/UI Designer (ออกแบบคนเดียว)", "team": "SA, BC และทีมพัฒนา", "resp": ["วิเคราะห์ Requirement", "User Flow", "Wireframe", "UI Design", "Design System", "Prototype", "ส่งมอบให้ทีมพัฒนา", "ตรวจงานให้ตรงดีไซน์", "ธีมสว่างและธีมมืด"], "ov": "API Work คือแพลตฟอร์มบริหารโปรเจกต์แบบ Scrum และ Kanban ของบริษัท ออกแบบให้ทุกบทบาทในทีม ตั้งแต่สมาชิกไปจนถึงผู้บริหาร ทั้งโหมดสว่างและโหมดมืด พร้อมแอปมือถือ", "focus": "ให้แต่ละบทบาทเห็นสิ่งที่ต้องใช้ ทีมเห็น Backlog และ Sprint ผู้จัดการเห็นภาพรวมโปรเจกต์และภาระงาน", "goal": "การวางแผน Sprint การ Release และรายงาน อยู่ในที่เดียว", "ch": [["8 ส่วนในโปรดักต์เดียว", "สมาชิกและผู้ชม, Product Owner และ Scrum Master, ตั้งค่าโปรเจกต์, ผู้บริหารและ PMO, Admin และมือถือ ต่างต้องมีหน้าจอของตัวเอง"], ["สองธีมจากชิ้นส่วนชุดเดียว", "ทุกหน้าจอมีทั้งโหมดสว่างและโหมดมืด สร้างจาก Component ชุดเดียวกัน"]], "mods": [["Product Owner และ Scrum Master", ["Backlog", "สร้าง Epic", "Capacity ของ Sprint", "เริ่มและปิด Sprint", "Sprint Report", "แดชบอร์ด", "Release"]], ["ผู้บริหารและ PMO", ["ภาพรวมโปรเจกต์", "รายการและสร้างโปรเจกต์", "ภาระงาน", "รายงานเวลา", "Roadmap", "ทีมและตำแหน่งงาน", "เป้าหมาย KPI และการคำนวณใหม่"]], ["ทุกคน", ["เข้าสู่ระบบและหน้าแรก", "โปรไฟล์", "หน้าจอสมาชิกและผู้ชม", "ตั้งค่าโปรเจกต์", "Admin"]], ["มือถือ", ["หน้าแรก", "บอร์ด", "รายละเอียดงานและความคิดเห็น"]]], "dec": [["แดชบอร์ดของแต่ละ Sprint", "ความคืบหน้า Story Point กราฟ Burndown และ Velocity งานตามสถานะและตามคน และความคืบหน้าของ Epic อยู่ในหน้าเดียว"], ["ดู Capacity ก่อนรับงาน", "การวางแผน Sprint แสดง Capacity ของทีม จึงใส่งานได้พอดีกับที่ทีมทำไหว"], ["Component ทั้งสองธีม", "แยกหน้า Component ของโหมดสว่างและโหมดมืด และมีหน้า Prototype สำหรับรีวิว"]], "out": "ออกแบบครบ 8 ส่วนของผู้ใช้ ทุกหน้าจอมีทั้งโหมดสว่างและโหมดมืด พร้อมแอปมือถือ"}}, "hr": {"en": {"client": "Internal tools, Always Pioneering Innovation", "role": "UX/UI Designer, sole designer", "team": "SA, BC and developers", "resp": ["Requirement analysis", "User flows", "Wireframes", "UI design", "Design system", "Prototypes", "Developer handoff", "Design QA"], "ov": "Four connected tools for employees: HRIS for time and leave, the e-Card digital business card, Single Sign-On for web and mobile, and API Portal, a link hub with role-based access.", "focus": "One sign-in and one starting page for every internal tool.", "goal": "Employees find the tools they are allowed to use, and admins manage access with confidence.", "ch": [["Access differs per person", "Which links an employee sees depends on their roles and on permissions set for them personally."], ["Check before changing", "Admins need to see what a user will get before they change that user's access."]], "mods": [["API Portal", ["My Links", "Manage links and categories", "Link permissions", "Per-user access check", "Roles and role assignment", "Menu management", "Change log", "Light and dark mode"]], ["HRIS", ["Sign-in", "Check-in and check-out with a photo", "User dashboard", "Supervisor and executive views", "Leave approval on mobile and web", "Holiday management", "Data export"]], ["Single Sign-On", ["Web sign-in", "Mobile sign-in", "Callback"]], ["e-Card", ["Digital business card", "QR code and save contact"]]], "dec": [["Links first", "The employee home is one page of links by category, with a bell for request statuses."], ["Preview a user's view", "Admins can open the per-user check to see exactly which links a person will get before changing access."], ["Time check-in on the phone", "Employees check in and out from the HRIS app, with a photo taken at check-in."]], "out": "Four products designed to work together around one sign-in."}, "th": {"client": "เครื่องมือภายในของ Always Pioneering Innovation", "role": "UX/UI Designer (ออกแบบคนเดียว)", "team": "SA, BC และทีมพัฒนา", "resp": ["วิเคราะห์ Requirement", "User Flow", "Wireframe", "UI Design", "Design System", "Prototype", "ส่งมอบให้ทีมพัฒนา", "ตรวจงานให้ตรงดีไซน์"], "ov": "เครื่องมือ 4 ตัวสำหรับพนักงานที่ทำงานเชื่อมกัน คือ HRIS สำหรับลงเวลาและการลา, นามบัตรดิจิทัล e-Card, Single Sign-On ทั้งเว็บและมือถือ และ API Portal ศูนย์รวมลิงก์ที่กำหนดสิทธิ์ตามบทบาท", "focus": "เข้าสู่ระบบครั้งเดียว และมีหน้าเริ่มต้นหน้าเดียวสำหรับเครื่องมือภายในทุกตัว", "goal": "พนักงานหาเครื่องมือที่ตัวเองมีสิทธิ์ใช้เจอ และผู้ดูแลจัดการสิทธิ์ได้อย่างมั่นใจ", "ch": [["สิทธิ์ของแต่ละคนไม่เหมือนกัน", "ลิงก์ที่พนักงานเห็นขึ้นกับบทบาท และสิทธิ์ที่กำหนดให้รายบุคคล"], ["ตรวจก่อนเปลี่ยน", "ผู้ดูแลต้องเห็นก่อนว่าผู้ใช้จะได้อะไร ก่อนเปลี่ยนสิทธิ์ของคนนั้น"]], "mods": [["API Portal", ["My Links", "จัดการลิงก์และหมวดหมู่", "กำหนดสิทธิ์ลิงก์", "ตรวจสิทธิ์รายคน", "จัดการ Role และกำหนด Role ให้ผู้ใช้", "จัดการเมนู", "Log การแก้ไข", "โหมดสว่างและโหมดมืด"]], ["HRIS", ["เข้าสู่ระบบ", "ลงเวลาเข้า-ออกงานพร้อมถ่ายรูป", "แดชบอร์ดผู้ใช้", "มุมมองหัวหน้างานและผู้บริหาร", "อนุมัติการลาทั้งมือถือและเว็บ", "จัดการวันหยุด", "Export ข้อมูล"]], ["Single Sign-On", ["เข้าสู่ระบบบนเว็บ", "เข้าสู่ระบบบนมือถือ", "Callback"]], ["e-Card", ["นามบัตรดิจิทัล", "QR Code และบันทึกรายชื่อ"]]], "dec": [["เน้นลิงก์เป็นหลัก", "หน้าแรกของพนักงานเป็นหน้าเดียวที่รวมลิงก์ตามหมวดหมู่ มีกระดิ่งแจ้งสถานะคำขอ"], ["ดูหน้าจอของผู้ใช้ก่อน", "ผู้ดูแลเปิดหน้าตรวจสิทธิ์รายคน เพื่อดูว่าคนนั้นจะเห็นลิงก์อะไรบ้าง ก่อนเปลี่ยนสิทธิ์"], ["ลงเวลาบนมือถือ", "พนักงานลงเวลาเข้าและออกงานจากแอป HRIS พร้อมถ่ายรูปตอนลงเวลา"]], "out": "ออกแบบโปรดักต์ 4 ตัวให้ทำงานร่วมกันภายใต้การเข้าสู่ระบบครั้งเดียว"}}, "spc": {"en": {"client": "Saha Pathanapibul PLC.", "role": "UX/UI Designer, sole designer", "team": "SA, BC and developers", "resp": ["Requirement analysis", "User flows", "Wireframes", "UI design", "Design system", "Prototypes"], "ov": "Five web apps for Saha Pathanapibul PLC.: the MY SPC intranet, SPC Legal, Meeting Room Booking, SPC Digital Name Card and GREEN PLEASE.", "focus": "Workplace tools for the group's employees and partners, from company news to legal case management.", "goal": "", "ch": [["Five apps, five audiences", "Employees, the legal team, executives and partners each use a different app, with its own sign-in and data."]], "mods": [["SPC Legal", ["Dashboard with calendar and latest records", "Contract records", "Lawsuits: shops and employee fraud", "Debt repayment: shops and employees", "Case expenses", "Admin menus", "Reports"]], ["MY SPC intranet", ["Home with vision and mission", "Corporate and CSR projects", "Employee directory", "News and calendar", "App links", "Executives and HR pages"]], ["Meeting Room Booking", ["Landing page with the three steps to book"]], ["GREEN PLEASE", ["Sign-in for each user group", "Sustainability data entry", "Charts"]], ["SPC Digital Name Card", ["Card designs", "Card settings", "404 page"]]], "dec": [["A legal dashboard built on the calendar", "Hot links, a monthly calendar with each day's details, and the latest records by type on one screen."], ["A separate door for each group", "GREEN PLEASE gives admins, members, partners, staff and the warehouse their own sign-in page."]], "out": "Five apps designed for the group's employees and partners."}, "th": {"client": "บริษัท สหพัฒนพิบูล จำกัด (มหาชน)", "role": "UX/UI Designer (ออกแบบคนเดียว)", "team": "SA, BC และทีมพัฒนา", "resp": ["วิเคราะห์ Requirement", "User Flow", "Wireframe", "UI Design", "Design System", "Prototype"], "ov": "เว็บแอป 5 ตัวสำหรับบริษัท สหพัฒนพิบูล จำกัด (มหาชน) คืออินทราเน็ต MY SPC, SPC Legal, ระบบจองห้องประชุม, SPC Digital Name Card และ GREEN PLEASE", "focus": "เครื่องมือในองค์กรสำหรับพนักงานและคู่ค้าของกลุ่มบริษัท ตั้งแต่ข่าวสารบริษัทไปจนถึงการบริหารคดีความ", "goal": "", "ch": [["5 แอป 5 กลุ่มผู้ใช้", "พนักงาน ฝ่ายกฎหมาย ผู้บริหาร และคู่ค้า ต่างใช้แอปคนละตัว มีการเข้าสู่ระบบและข้อมูลของตัวเอง"]], "mods": [["SPC Legal", ["แดชบอร์ดพร้อมปฏิทินและข้อมูลล่าสุด", "บันทึกเอกสารสัญญา", "บันทึกใบสั่งฟ้อง: ร้านค้าและพนักงานทุจริต", "บันทึกการรับชำระหนี้: ร้านค้าและพนักงาน", "บันทึกค่าใช้จ่ายเกี่ยวกับคดี", "เมนูผู้ดูแลระบบ", "รายงาน"]], ["อินทราเน็ต MY SPC", ["หน้าแรกพร้อมวิสัยทัศน์และพันธกิจ", "โครงการองค์กรและ CSR", "ค้นหารายชื่อพนักงาน", "ข่าวสารและปฏิทิน", "ลิงก์แอปต่าง ๆ", "หน้าคณะผู้บริหารและ HR"]], ["ระบบจองห้องประชุม", ["หน้าแรกที่อธิบาย 3 ขั้นตอนการจอง"]], ["GREEN PLEASE", ["เข้าสู่ระบบแยกตามกลุ่มผู้ใช้", "บันทึกข้อมูลความยั่งยืน", "กราฟ"]], ["SPC Digital Name Card", ["ดีไซน์นามบัตร", "ตั้งค่านามบัตร", "หน้า 404"]]], "dec": [["แดชบอร์ดฝ่ายกฎหมายที่มีปฏิทินเป็นหลัก", "Hot Link ปฏิทินรายเดือนพร้อมรายละเอียดของแต่ละวัน และข้อมูลล่าสุดแยกตามประเภท อยู่ในหน้าเดียว"], ["ประตูแยกของแต่ละกลุ่ม", "GREEN PLEASE มีหน้าเข้าสู่ระบบของตัวเองสำหรับผู้ดูแล สมาชิก คู่ค้า พนักงาน และคลังสินค้า"]], "out": "ออกแบบแอป 5 ตัวสำหรับพนักงานและคู่ค้าของกลุ่มบริษัท"}}, "site": {"en": {"client": "Always Pioneering Innovation Co., Ltd.", "role": "Designer and WordPress developer", "team": "", "resp": ["Web design", "Content layout", "WordPress build", "Responsive layout"], "ov": "The company website for Always Pioneering Innovation, designed and built by me on WordPress. It presents the company, its main products (TMS, WMS and DMS) and its software development services.", "focus": "A site the company can run itself, built on WordPress.", "goal": "", "ch": [], "mods": [["Pages and sections", ["Home hero", "About us", "Main products: TMS, WMS, DMS", "Software development services", "Contact"]]], "dec": [["Designed and built by the same person", "I designed the site and then built it on WordPress, the same hands-on front-end work I do with developers every day."]], "out": "The company website, live at api-soft.in.th."}, "th": {"client": "บริษัท ออลเวย์ ไพโอเนียริ่ง อินโนเวชั่น จำกัด", "role": "ออกแบบและพัฒนาด้วย WordPress", "team": "", "resp": ["ออกแบบเว็บไซต์", "จัดวางเนื้อหา", "สร้างด้วย WordPress", "Responsive Layout"], "ov": "เว็บไซต์ของบริษัท Always Pioneering Innovation ออกแบบเองและสร้างเองด้วย WordPress นำเสนอบริษัท ผลิตภัณฑ์หลัก (TMS, WMS และ DMS) และบริการพัฒนาซอฟต์แวร์", "focus": "เว็บไซต์ที่บริษัทดูแลเองได้ สร้างบน WordPress", "goal": "", "ch": [], "mods": [["หน้าและส่วนต่าง ๆ", ["ส่วนแรกของหน้าแรก", "เกี่ยวกับเรา", "ผลิตภัณฑ์หลัก: TMS, WMS, DMS", "บริการพัฒนาซอฟต์แวร์", "ติดต่อเรา"]]], "dec": [["ออกแบบเองและสร้างเอง", "ออกแบบเว็บไซต์แล้วลงมือสร้างเองบน WordPress เป็นงาน Front-end แบบเดียวกับที่ทำร่วมกับทีมพัฒนาทุกวัน"]], "out": "เว็บไซต์บริษัท เปิดใช้งานอยู่ที่ api-soft.in.th"}}};
+const PROC={"en": [["Requirements", "Gather and analyse requirements with SA and BC, or directly with the client."], ["Flows", "Map user flows, roles and status flows."], ["Wireframes", "Agree on structure and layout before visual design."], ["UI and components", "Design the screens on a shared component library."], ["Prototype and review", "Clickable Figma prototypes for review."], ["Handoff and QA", "Hand off to developers and check the build against the design."]], "th": [["Requirement", "รวบรวมและวิเคราะห์ Requirement กับ SA และ BC หรือกับลูกค้าโดยตรง"], ["Flow", "วาง User Flow บทบาทผู้ใช้ และ Status Flow"], ["Wireframe", "ตกลงโครงสร้างและเลย์เอาต์ก่อนลงดีไซน์"], ["UI และ Component", "ออกแบบหน้าจอบน Component Library ชุดเดียวกัน"], ["Prototype และรีวิว", "ทำ Prototype ใน Figma ที่คลิกได้เพื่อรีวิว"], ["ส่งมอบและตรวจงาน", "ส่งมอบให้ทีมพัฒนา และตรวจงานที่สร้างเสร็จให้ตรงกับดีไซน์"]]};
+const UIC={"en": {"back": "All projects", "client": "Client or product", "role": "Role", "plat": "Platform", "team": "Worked with", "ctx": "Context", "resp": "Responsibilities", "ov": "Project overview", "focus": "This project focused on", "goal": "Goal", "ch": "Challenges", "proc": "Process", "mods": "What I designed", "dec": "Key design decisions", "scr": "Screens", "out": "Outcome", "did": "What I did", "next": "Next project", "prev": "Previous project", "open": "Open full size", "zoom": "Click a screen to view it full size."}, "th": {"back": "ผลงานทั้งหมด", "client": "ลูกค้า / โปรดักต์", "role": "บทบาท", "plat": "แพลตฟอร์ม", "team": "ทำงานร่วมกับ", "ctx": "ที่มา", "resp": "หน้าที่รับผิดชอบ", "ov": "ภาพรวมโปรเจกต์", "focus": "โปรเจกต์นี้เน้น", "goal": "เป้าหมาย", "ch": "โจทย์และความท้าทาย", "proc": "กระบวนการทำงาน", "mods": "สิ่งที่ออกแบบ", "dec": "การตัดสินใจด้านดีไซน์", "scr": "หน้าจอ", "out": "ผลลัพธ์", "did": "สิ่งที่ทำ", "next": "โปรเจกต์ถัดไป", "prev": "โปรเจกต์ก่อนหน้า", "open": "เปิดภาพขนาดเต็ม", "zoom": "คลิกที่หน้าจอเพื่อดูขนาดเต็ม"}};
+const csSec=(t,b)=>`<div class="cs2"><h2>${t}</h2>${b}</div>`;
+const facts=p=>p.f?`<div class="mx">${p.f.map(([v,l],i)=>`<div><b>${v}</b><span>${lang==='th'&&p.th.f?p.th.f[i]:l}</span></div>`).join('')}</div>`:'';
+const csFig=(x,j)=>`<figure class="csf"><button type="button" class="csz" data-z="${j}" aria-label="${UIC[lang].open}: ${cap(x)}"><img src="img/${x[0]}.webp" alt="${cap(x)}" loading="lazy" decoding="async"></button><figcaption>${cap(x)}</figcaption></figure>`;
+const renderCase=id=>{const i=ALL.findIndex(p=>p.id===id);if(i<0)return false;
+ const p=ALL[i],c=CS[id]?CS[id][lang]:null,u=UIC[lang],g=IMG[id],prev=ALL[(i-1+ALL.length)%ALL.length],next=ALL[(i+1)%ALL.length];
+ const meta=c?[[u.client,c.client],[u.role,c.role],[u.plat,tx(p,'pl')]].concat(c.team?[[u.team,c.team]]:[]):[[u.ctx,tx(p,'t')],[u.plat,tx(p,'pl')]];
+ const urls=tx(p,'urls');
+ let h=`<section class="sec"><div class="wrap cw"><a class="csb" href="#projects">← ${u.back}</a>
+<div class="cst"><span class="cat" style="--h:${CAT[p.c].h}">${CAT[p.c][lang]}</span>${tx(p,'pl').split(', ').map(x=>`<span class="tg">${x}</span>`).join('')}</div>
+<h1 class="csh">${tx(p,'n')}</h1><p class="css">${tx(p,'t')}</p><p class="csl">${tx(p,'s')}</p>${urls?`<div class="lks">${urls.map(([l,v])=>`<a href="${v}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>`:''}
+<div class="csc${g?'':' mk'}">${g?`<button type="button" class="csz" data-z="0" aria-label="${u.open}: ${cap(g[0])}"><img src="img/${g[0][0]}.webp" alt="${cap(g[0])}" decoding="async"></button>`:mocks(p)}</div>
+<div class="box csm">${meta.map(([k,v])=>`<div><small>${k}</small><b>${v}</b></div>`).join('')}</div>
+${c&&c.resp?`<p class="csr"><b>${u.resp}</b>${c.resp.join(' · ')}</p>`:''}`;
+ if(c){
+  h+=csSec(u.ov,`<p>${c.ov}</p><div class="box csx"><p><b>${u.focus}:</b> ${c.focus}</p>${c.goal?`<p><b>${u.goal}:</b> ${c.goal}</p>`:''}</div>`);
+  if(c.ch.length)h+=csSec(u.ch,`<div class="csg">${c.ch.map(([a,b],k)=>`<div class="box"><span class="n">${String(k+1).padStart(2,'0')}</span><h3>${a}</h3><p>${b}</p></div>`).join('')}</div>`);
+  if(id!=='site')h+=csSec(u.proc,`<ol class="csp">${PROC[lang].map(([a,b])=>`<li><b>${a}</b><span>${b}</span></li>`).join('')}</ol>`);
+  h+=csSec(u.mods,`<div class="csd">${c.mods.map(([a,l])=>`<div class="box"><h3>${a}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('')}</div>`);
+  h+=csSec(u.dec,`<ol class="cse">${c.dec.map(([a,b])=>`<li><h3>${a}</h3><p>${b}</p></li>`).join('')}</ol>`);
+ }else h+=csSec(u.did,`${facts(p)}<ul class="csw">${tx(p,'p').map(x=>`<li>${x}</li>`).join('')}</ul>`);
+ if(g&&g.length>1)h+=csSec(u.scr,`<p class="csn">${u.zoom}</p>${g.slice(1).map((x,k)=>csFig(x,k+1)).join('')}`);
+ if(c&&c.out)h+=csSec(u.out,`${facts(p)}<div class="box cso"><p>${c.out}</p></div>`);
+ h+=`<nav class="csnav" aria-label="${u.next}"><a href="#case-${prev.id}"><small>← ${u.prev}</small><b>${tx(prev,'n')}</b></a><a href="#case-${next.id}"><small>${u.next} →</small><b>${tx(next,'n')}</b></a></nav></div></section>`;
+ $('v-case').innerHTML=h;$('v-case').dataset.id=id;return true};
+const zoomIc=`<span class="zm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></svg></span>`;
+const card=(p,n)=>{const f=p.f?p.f.map(([v,l],i)=>[v,lang==='th'&&p.th.f?p.th.f[i]:l]):null,pts=tx(p,'p'),u=UI[lang];
+ return `<article class="box pj" data-c="${p.c}"><a class="th${IMG[p.id]?' im':''}" href="#case-${p.id}" aria-label="${u.zoom} ${tx(p,'n')}">${thumb(p)}${zoomIc}</a><div class="pb"><div class="pt"><span class="no">${n||''}</span><span class="cat" style="--h:${CAT[p.c].h}">${CAT[p.c][lang]}</span></div><h3>${tx(p,'n')}</h3><p class="sbt">${tx(p,'t')}</p><p class="ds">${tx(p,'s')}</p>${f?`<div class="mx">${f.map(([v,l])=>`<div><b>${v}</b><span>${l}</span></div>`).join('')}</div>`:''}${pts.length>1?`<div class="wi"><p class="lb2">${u.did}</p><ul>${pts.map(x=>`<li>${x}</li>`).join('')}</ul></div>`:''}${tx(p,'urls')?`<div class="lks">${tx(p,'urls').map(([l,u])=>`<a href="${u}" target="_blank" rel="noopener">${l} ↗</a>`).join('')}</div>`:''}<div class="tags">${tx(p,'pl').split(', ').map(x=>`<span>${x}</span>`).join('')}</div></div></article>`};
+
+// filters
+let fc='all';
+// reveal sections and cards as they scroll into view
+const RV='.cs2,.csf,.csm,.csnav,.sec .lb,.skg>.box,.wdo>.box,.xp>li,.ec>.box,.crl>li,.cta2,.phd,.sub,.flt,.pj,.bh,.note';
+const rio=RM?null:new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');rio.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+const reveal=()=>{if(RM)return;document.querySelectorAll(RV).forEach(el=>{if(el.classList.contains('rv'))return;const sib=[...el.parentElement.children].filter(c=>c.matches(RV));el.style.setProperty('--i',sib.indexOf(el)%4);el.classList.add('rv');rio.observe(el)})};
+const stagger=()=>{if(RM)return;let i=0;document.querySelectorAll('#pg .pj').forEach(c=>{if(c.hidden)return;c.style.setProperty('--i',Math.min(i++,5));c.classList.remove('in');void c.offsetWidth;requestAnimationFrame(()=>c.classList.add('in'))})};
+const renderF=()=>{const cnt=k=>P.filter(p=>k==='all'||p.c===k).length;$('flt').innerHTML=[['all',UI[lang].all],...Object.entries(CAT).filter(([k])=>P.some(p=>p.c===k)).map(([k,v])=>[k,v[lang]])].map(([k,n])=>`<button class="fc" data-k="${k}" aria-pressed="${k===fc}">${n}<b>${cnt(k)}</b></button>`).join('');document.querySelectorAll('#pg .pj').forEach(c=>{c.hidden=fc!=='all'&&c.dataset.c!==fc})};
+$('flt').addEventListener('click',e=>{const b=e.target.closest('.fc');if(!b)return;fc=b.dataset.k;renderF();stagger()});
+const renderCards=()=>{$('pg').innerHTML=P.map((p,i)=>card(p,String(i+1).padStart(2,'0'))).join('');$('pgs').innerHTML=S.map(p=>card(p)).join('');$('pg3').innerHTML=B.map(p=>card(p)).join('');renderF();reveal()};
+
+// tenure
+const now=new Date(),mo=(now.getFullYear()-2022)*12+now.getMonth()-10,m1=(now.getFullYear()-2025)*12+now.getMonth()-3+1,m2=29;
+const dur=m=>{const u=UI[lang],y=Math.floor(m/12),r=m%12;return [y?u.yr(y):'',r?u.mo(r):''].filter(Boolean).join(' ')};
+$('yrs').dataset.n=Math.floor(mo/12);$('yrs').textContent=Math.floor(mo/12);
+
+// contact
+const esc=v=>String(v).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const C=[[ME.email,v=>'mailto:'+v],[ME.phone,v=>'tel:'+v.replace(/[^\d+]/g,'')],[ME.linkedin,v=>v]];
+const show=v=>esc(v.replace(/^https?:\/\/(www\.)?/,''));
+const renderContact=()=>{const u=UI[lang];$('cl').innerHTML=C.map(([v,h],i)=>v?`<li><small>${u.labels[i]}</small><a href="${esc(h(v))}">${show(v)}</a></li>`:'').join('');$('ql').innerHTML=C.filter(c=>c[0]).map(([v,h])=>`<li><a href="${esc(h(v))}">${show(v)}</a></li>`).join('')};
+if(ME.email){const b=$('cpb');b.hidden=false;b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(ME.email);b.textContent=UI[lang].copied}catch(e){}})}
+
+const CR=[
+ {y:'2023',n:'Google UX Design Professional Certificate',o:'Google · Coursera',d:'7 courses: UX foundations; empathize, define and ideate; wireframes and low-fidelity prototypes; UX research and testing; high-fidelity design in Figma; responsive web design in Adobe XD; UX for social good.',th:{d:'7 คอร์ส: พื้นฐาน UX, Empathize–Define–Ideate, Wireframe และ Low-fidelity Prototype, UX Research และการทดสอบ, High-fidelity Design ใน Figma, Responsive Web Design ใน Adobe XD และ UX เพื่อสังคม'}},
+ {y:'',n:'ISO/IEC 29110',o:'Software and Systems Design with UX/UI',d:'Completed the training and passed the certification exam.',th:{o:'การออกแบบซอฟต์แวร์และระบบด้วย UX/UI',d:'ผ่านการอบรมและสอบได้ใบรับรอง'}},
+ {y:'2022',n:'AR, VR, MR and 3D for product and service design',o:'depa × KMITL · 18 hours',th:{n:'การออกแบบผลิตภัณฑ์และบริการด้วย AR VR MR และ 3D',o:'depa × สจล. · 18 ชั่วโมง'}},
+ {y:'2022',n:'Poster presentation, 3rd National Conference on Science, Technology and Innovation',o:'Faculty of Science, Maejo University',th:{n:'นำเสนอผลงานแบบโปสเตอร์ งานประชุมวิชาการระดับชาติ วิทยาศาสตร์ เทคโนโลยีและนวัตกรรม ครั้งที่ 3',o:'คณะวิทยาศาสตร์ มหาวิทยาลัยแม่โจ้'}},
+ {y:'2021',n:'Digital industry competency training',o:'Thailand Professional Qualification Institute × ARIT',th:{n:'อบรมยกระดับสมรรถนะตามมาตรฐานอาชีพ สาขาวิชาชีพอุตสาหกรรมดิจิทัล',o:'สถาบันคุณวุฒิวิชาชีพ × ARIT'}},
+ {y:'2021',n:'Product, production and marketing development with Smart Farm technology',o:'Northern Digital Economy project · CAMT, Chiang Mai University',th:{n:'พัฒนาผลิตภัณฑ์ กระบวนการผลิต และการตลาด ด้วยเทคโนโลยีดิจิทัลด้าน Smart Farm',o:'โครงการพัฒนาศักยภาพผู้ประกอบการด้าน Digital Economy ภาคเหนือ · CAMT มช.'}},
+ {y:'2021',n:'Link Campus Cabling & Networking',o:'Link Asia'},
+ {y:'',n:'MOS: Microsoft Word 2013 exam preparation',o:'Thai MOOC · 12 hours',th:{n:'เตรียมสอบประกาศนียบัตร MOS: Microsoft Word 2013',o:'Thai MOOC · 12 ชั่วโมง'}}
+];
+const renderCR=()=>{$('crl').innerHTML=CR.map(c=>`<li><span class="y">${c.y}</span><div><b>${tx(c,'n')}</b><span>${tx(c,'o')}</span>${c.d?`<p>${tx(c,'d')}</p>`:''}</div></li>`).join('')};
+
+// segmented control indicators
+const place=g=>{const a=g.querySelector('[aria-current=page],[aria-pressed=true]'),i=g.querySelector('.ind');if(!a||!i)return;i.style.left=a.offsetLeft+'px';i.style.width=a.offsetWidth+'px'};
+const placeAll=()=>document.querySelectorAll('.seg').forEach(place);
+const ro=new ResizeObserver(placeAll);ro.observe(document.querySelector('.nav .wrap'));document.querySelectorAll('.seg a,.seg button').forEach(el=>ro.observe(el));
+
+// language
+const EN={};document.querySelectorAll('[data-i]').forEach(el=>{if(!(el.dataset.i in EN))EN[el.dataset.i]=el.innerHTML});
+let ri=0;
+const setLang=l=>{lang=l;document.documentElement.lang=l;
+ document.querySelectorAll('[data-i]').forEach(el=>{const k=el.dataset.i;el.innerHTML=l==='th'&&TH[k]!=null?TH[k]:EN[k]});
+ document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===l));
+ $('d1').textContent=dur(m1);$('d2').textContent=dur(m2);$('tot').setAttribute('aria-label',UI[l].top);$('lx').setAttribute('aria-label',UI[l].close);
+ ri=0;renderCards();renderContact();renderCR();reveal();if(!$('v-case').hidden&&$('v-case').dataset.id){renderCase($('v-case').dataset.id);reveal()}if($('lbx').open)openZ(zid,zj);
+ try{localStorage.setItem('lang',l)}catch(e){}
+ requestAnimationFrame(placeAll)};
+document.querySelector('.lang').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&b.dataset.l!==lang)setLang(b.dataset.l)});
+
+// rotating headline word
+if(!RM)setInterval(()=>{const el=$('rot');if(!el||document.hidden)return;const w=UI[lang].rot;ri=(ri+1)%w.length;el.classList.remove('sw');void el.offsetWidth;el.classList.add('sw');setTimeout(()=>{el.textContent=w[ri]},300)},2800);
+
+// stats count up once they are on screen
+const countUp=()=>document.querySelectorAll('.cn').forEach(el=>{const n=+el.dataset.n,t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-k,3);el.textContent=Math.round(n*e);if(k<1)requestAnimationFrame(step)};requestAnimationFrame(step)});
+if(!RM){const io=new IntersectionObserver(es=>{if(es.some(x=>x.isIntersecting)){io.disconnect();countUp()}},{threshold:.4});io.observe($('sts'))}
+
+// spotlight on cards and tilt on project screens
+if(matchMedia('(hover:hover)').matches){
+ document.addEventListener('pointermove',e=>{const b=e.target.closest&&e.target.closest('.box');if(b){const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')}
+  const t=e.target.closest&&e.target.closest('.pj .th');if(t&&!RM){const r=t.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.firstElementChild.style.transform=`rotateX(${(-y*7).toFixed(2)}deg) rotateY(${(x*9).toFixed(2)}deg) translateZ(6px)`}});
+ document.addEventListener('pointerout',e=>{const t=e.target.closest&&e.target.closest('.pj .th');if(t&&!t.contains(e.relatedTarget))t.firstElementChild.style.transform=''});
+}
+
+// scroll progress and back-to-top
+let tick=false;
+const onScroll=()=>{if(tick)return;tick=true;requestAnimationFrame(()=>{const h=document.documentElement,max=h.scrollHeight-innerHeight;$('prog').style.setProperty('--p',max>0?(scrollY/max).toFixed(4):0);$('tot').classList.toggle('on',scrollY>600);
+ document.querySelector('.nav').classList.toggle('sc',scrollY>8);
+ if(!RM&&!$('v-about').hidden){$('v-about').querySelector('.hero').style.setProperty('--sy',Math.min(scrollY,900).toFixed(0));
+  const xp=document.querySelector('.xp'),r=xp.getBoundingClientRect();xp.style.setProperty('--tp',Math.max(0,Math.min(1,(innerHeight*.65-r.top)/r.height)).toFixed(3))}
+ tick=false})};
+addEventListener('scroll',onScroll,{passive:true});
+$('tot').addEventListener('click',()=>scrollTo({top:0,behavior:RM?'auto':'smooth'}));
+
+// image viewer: opens a project's screens full size
+const lbx=$('lbx');let zid=null,zj=0;
+const openZ=(id,j)=>{const g=IMG[id];if(!g)return;zid=id;zj=(j+g.length)%g.length;const p=ALL.find(x=>x.id===id);$('lnm').textContent=tx(p,'n');$('lsub').textContent=tx(p,'t');const lv=$('lv');lv.classList.add('g');lv.innerHTML=gal(p,zj);$('lc').textContent=`${zj+1} / ${g.length}`;const one=g.length<2;$('lp').hidden=one;$('lnx').hidden=one;if(!lbx.open)lbx.showModal()};
+$('lx').addEventListener('click',()=>lbx.close());
+$('lv').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b)openZ(zid,+b.dataset.g)});
+lbx.addEventListener('click',e=>{if(e.target===lbx)lbx.close()});
+$('lp').addEventListener('click',()=>openZ(zid,zj-1));$('lnx').addEventListener('click',()=>openZ(zid,zj+1));
+lbx.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')openZ(zid,zj-1);if(e.key==='ArrowRight')openZ(zid,zj+1)});
+$('v-case').addEventListener('click',e=>{const b=e.target.closest('.csz');if(b)openZ($('v-case').dataset.id,+b.dataset.z)});
+
+// views routed on the hash: #about, #projects, #case-<id>, or a section id
+let projY=0;
+const route=()=>{const h=location.hash,cs=h.startsWith('#case-'),proj=h==='#projects'||cs,fromCase=!$('v-case').hidden;
+ if(!$('v-projects').hidden&&cs)projY=scrollY;
+ if(lbx.open)lbx.close();
+ $('v-about').hidden=proj;$('v-projects').hidden=!proj||cs;$('v-case').hidden=!cs;
+ document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.dataset.v===(proj?'projects':'about')?'page':'false'));
+ place(document.querySelector('.tabs'));
+ if(cs){if(!renderCase(h.slice(6))){location.hash='#projects';return}reveal();scrollTo({top:0,behavior:'instant'});return}
+ if(h==='#projects'&&fromCase){scrollTo({top:projY,behavior:'instant'});return}
+ if(h==='#about'||h==='#projects'||!h){scrollTo(0,0);return}
+ try{const el=document.querySelector(h);if(el)el.scrollIntoView()}catch(e){}};
+addEventListener('hashchange',route);
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#about"]');if(a&&location.hash==='#about'){e.preventDefault();scrollTo({top:0,behavior:RM?'auto':'smooth'})}});
+
+let saved='en';try{saved=localStorage.getItem('lang')||'en'}catch(e){}
+setLang(saved==='th'?'th':'en');
+if(location.hash)route();
+if(document.fonts)document.fonts.ready.then(placeAll);
+onScroll();
+}</script>
+</body>
+</html>
