@@ -4,17 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Siripim Mordu portfolio</title>
-<meta name="claude:search" content="A dark, minimal bilingual portfolio and résumé website for a UX/UI designer of business software, switchable between English and Thai. One tab holds a profile card with a round portrait, animated stats, skills, services, a work-experience timeline, education and contact; a Projects tab holds filterable numbered project cards with illustrated product screens, tilt on hover; each card opens a case-study page with project details, challenges, process, modules, design decisions, screens and outcome, and an image viewer. It also lists certificates, a university and internship timeline, and student work with links. Dark warm-grey background, slightly lighter grey cards, cream text and buttons with navy labels, sage secondary text and a brown accent. Also called a personal portfolio, CV website or designer homepage.">
+<meta name="claude:search" content="A dark, minimal bilingual portfolio and résumé website for a UX/UI designer of business software, switchable between English and Thai. One tab holds a profile card with a round portrait, animated stats, skills, services, a work-experience timeline, education and contact; a Projects tab holds filterable numbered project cards with illustrated product screens, tilt on hover; each card opens a case-study page with project details, challenges, process, modules, design decisions, screens and outcome, and an image viewer. It also lists certificates, a university and internship timeline, and student work with links. GitHub Dark colours: near-black background, dark grey cards, blue accent text and green buttons. Also called a personal portfolio, CV website or designer homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@100..700&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
 <style>
 /* VOICE professional and calm, like a well-kept studio CV, with small moments of play
    IDEA the user's chosen reference: dark profile card, stats strip, timeline and case-study cards
    PICTURE round portrait in the profile card; illustrated product screens on every project card
-   COLOUR dark grey ground (the user found cream and navy grounds too strong); navy #0A2947 kept quiet: chips, icon tiles, active tab, screenshot stages, the hero halo and the contact card's corner; cream text and buttons with navy labels, sage secondary text, brown accent (a lighter brown for accent text so it reads on grey)
+   COLOUR GitHub Dark, to match the user's GitHub profile: near-black ground, dark grey cards, GitHub blue for accent text, GitHub green for buttons and highlights
    TYPE Google Sans for the English page, Anuphan first on the Thai page (Google Sans also has Thai glyphs, so the order decides), as the user chose
    LAYOUT laptop: portrait column beside headline in one card, stats strip beneath; phone: portrait, headline, stats in two rows */
-:root{color-scheme:dark;--bg:#1E1F21;--cd:#27292C;--c2:#0A2947;--nv:#0A2947;--ln:#3A3D42;--lh:#565A60;--ink:#F3E4C9;--mu:#D3D4C0;--m2:#A4A79D;--ac:#C9986C;--br:#8B5E3C;--acb:#F3E4C9;--ach:#FFF2DC;--on:#0A2947;--sg:rgba(211,212,192,.12);--ok:#D3D4C0;--th:#1B2734;--nav:rgba(30,31,33,.88);--nav2:rgba(30,31,33,.97);--nsh:rgba(0,0,0,.6);--gl1:rgba(10,41,71,.9);--gl2:rgba(139,94,60,.07);--bxg:rgba(211,212,192,.06);--shb:rgba(211,212,192,.12);--shs:rgba(0,0,0,.45);--scr:rgba(0,0,0,.78)}
+:root{color-scheme:dark;--bg:#0D1117;--cd:#151B23;--c2:#212830;--nv:#1F2630;--ln:#30363D;--lh:#484F58;--ink:#F0F6FC;--mu:#C9D1D9;--m2:#9198A1;--ac:#4493F8;--br:#3FB950;--acb:#238636;--ach:#2EA043;--on:#FFFFFF;--sg:rgba(110,118,129,.16);--ok:#C9D1D9;--th:#0F141B;--nav:rgba(1,4,9,.86);--nav2:rgba(1,4,9,.96);--nsh:rgba(0,0,0,.6);--gl1:rgba(56,139,253,.24);--gl2:rgba(46,160,67,.07);--bxg:rgba(56,139,253,.06);--shb:rgba(240,246,252,.1);--shs:rgba(1,4,9,.6);--scr:rgba(1,4,9,.82)}
 :root{--ff:"Google Sans",Anuphan,system-ui,sans-serif}:root:lang(th){--ff:Anuphan,"Google Sans",system-ui,sans-serif}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:84px}
@@ -84,7 +84,7 @@ a{color:inherit}
 .pf blockquote{margin:22px 0 0;padding:2px 0 2px 18px;border-left:2px solid var(--ac);color:var(--mu);font-style:italic;max-width:64ch}
 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}
 .ow{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--lh);background:var(--sg);color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap}
-.ow i{position:relative;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--ac)}
+.ow i{position:relative;display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--br)}
 .ow i::after{content:"";position:absolute;inset:0;border-radius:50%;background:inherit;animation:ping 1.8s ease-out infinite}
 .sts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:20px;overflow:hidden}
 .sts div{padding:24px clamp(16px,2.4vw,28px);border-left:1px solid var(--ln)}.sts div:first-child{border-left:0}
@@ -208,7 +208,7 @@ a{color:inherit}
 </div></section>
 
 <style>
-.cta2{background:linear-gradient(140deg,rgba(10,41,71,.95),var(--cd) 62%);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
+.cta2{background:linear-gradient(140deg,rgba(56,139,253,.16),var(--cd) 62%);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px 48px;align-items:start}
 .cta2 h2{font-size:clamp(28px,3.4vw,40px)}.cta2 h2 span{color:var(--ac)}
 .cta2 .mt{margin-top:14px;font-size:16px}
 .cl{list-style:none;margin:0;padding:0;display:grid;gap:10px}
@@ -377,10 +377,10 @@ dialog::backdrop{background:var(--scr)}
 .lv{margin:0 22px;border-radius:12px;background:var(--th);padding:clamp(18px,4vw,44px);display:flex;justify-content:center}
 .lv .tw{width:min(100%,760px);animation:up .35s ease-out}
 .lv.g{display:block;padding:clamp(10px,2vw,18px)}
-.gm{margin:0}.gm a{display:block;cursor:zoom-in}.gm img{display:block;width:100%;max-height:66dvh;object-fit:contain;border-radius:8px;background:var(--nv);animation:up .3s ease-out}
+.gm{margin:0}.gm a{display:block;cursor:zoom-in}.gm img{display:block;width:100%;max-height:66dvh;object-fit:contain;border-radius:8px;background:#010409;animation:up .3s ease-out}
 .gm figcaption{margin-top:10px;font-size:14px;color:var(--mu);text-align:center}
 .gt{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:12px}
-.gt button{padding:0;width:92px;aspect-ratio:16/10;border:2px solid transparent;border-radius:8px;overflow:hidden;background:var(--nv);cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
+.gt button{padding:0;width:92px;aspect-ratio:16/10;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#010409;cursor:pointer;opacity:.55;transition:opacity .2s,border-color .2s}
 .gt button:hover,.gt button:focus-visible{opacity:1}.gt button[aria-pressed=true]{border-color:var(--ac);opacity:1}
 .gt img{display:block;width:100%;height:100%;object-fit:cover;object-position:left top}
 @media(max-width:600px){.gt button{width:68px}}
