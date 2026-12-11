@@ -18,5 +18,6 @@ Settings → Pages → Source: **Deploy from a branch** → Branch: `main`, fold
 
 - `index.html` — the whole site (HTML, CSS and JavaScript in one file)
 - `avatar.jpg` — profile photo
-- `Siripim-Mordu-Resume.pdf` — the résumé as an A4 PDF, also shown on the site's Resume page
+- `cv-photo.jpg` — portrait photo for the résumé
+- `Siripim-Mordu-Resume.pdf` — the one-page résumé as an A4 PDF, also shown on the site's Resume page
 - `img/` — project screens in WebP; files ending in `-t` are card thumbnails

@@ -6,7 +6,7 @@
 <title>Siripim Mordu portfolio</title>
 <meta name="claude:search" content="A dark, minimal bilingual portfolio and résumé website for a UX/UI designer of business software, switchable between English and Thai. One tab holds a profile card with a round portrait, animated stats, skills, services, a work-experience timeline, education and contact; a Projects tab holds filterable numbered project cards with illustrated product screens, tilt on hover; each card opens a case-study page with project details, challenges, process, modules, design decisions, screens and outcome, and an image viewer. It also lists certificates, a university and internship timeline, and student work with links. GitHub Dark colours: near-black background, dark grey cards, blue accent text and green buttons. Also called a personal portfolio, CV website or designer homepage.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@100..700&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@100..700&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Prompt:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE professional and calm, like a well-kept studio CV, with small moments of play
    IDEA the user's chosen reference: dark profile card, stats strip, timeline and case-study cards
@@ -362,36 +362,44 @@ a{color:inherit}
 <div id="v-case" hidden></div>
 <style>
 #v-resume .cw{max-width:900px}
-.cvbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.cvbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 auto 22px;max-width:794px}
 .cvbar .csb{margin:0}
 .cvact{display:flex;gap:10px;flex-wrap:wrap}
 .cvb{display:inline-flex;align-items:center;gap:8px}.cvb svg,.cvact .bt svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.cvnote{color:var(--m2);font-size:13px;margin:-8px 0 18px}
+.cvnote{color:var(--m2);font-size:13px;margin:-8px auto 18px;max-width:794px}
 .tabs.off .ind{opacity:0}
-.cv{background:#fff;color:#1f2328;max-width:820px;margin:0 auto;padding:56px 60px;border-radius:8px;box-shadow:0 24px 70px rgba(0,0,0,.55);font:400 13.5px/1.55 "Google Sans",Anuphan,system-ui,sans-serif;animation:up .45s ease-out both}
+.cv{--cn:#1B3A5A;--ct:#B89B7A;--cx:#2B2F33;--cm:#5D6670;display:grid;grid-template-columns:31.5% minmax(0,1fr);width:794px;max-width:100%;min-height:1123px;margin:0 auto;background:#fff;color:var(--cx);border-radius:6px;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.55);font:400 11.6px/1.46 Prompt,"Google Sans",Anuphan,system-ui,sans-serif;animation:up .45s ease-out both;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 .cv *{color:inherit}
-.cvh{display:flex;align-items:center;gap:24px}.cvi{min-width:0}.cvp{flex:none;width:96px;height:96px;border-radius:50%;object-fit:cover;border:3px solid #ddf4ff;box-shadow:0 0 0 1px #d1d9e0}
-.cv h1{font-size:32px;line-height:1.1;margin:0;color:#1f2328}
-.cv .ttl{font-size:15px;color:#0969da;font-weight:500;margin:6px 0 0}
-.cv .ct{display:flex;flex-wrap:wrap;gap:4px 16px;margin:12px 0 0;color:#59636e;font-size:12.5px}
-.cv .ct a{color:#0969da;text-decoration:none}
-.cv h2{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:#0969da;margin:22px 0 9px;padding-bottom:6px;border-bottom:1px solid #d1d9e0;break-after:avoid}
-.cv p{margin:0 0 6px;color:#1f2328}
-.cv ul{margin:4px 0 8px;padding-left:17px}.cv li{margin:0 0 4px;color:#1f2328;break-inside:avoid}
-.cv ul.two{display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
-.cv strong{font-weight:600;color:#1f2328}
-.cv .job{display:flex;justify-content:space-between;gap:12px;align-items:baseline;margin-top:8px}.cv .job b{font-weight:600;color:#1f2328}.cv .job span{color:#59636e;white-space:nowrap;font-size:12.5px}
-.cv .cvs{color:#59636e;font-size:12.5px;margin:2px 0 6px}
-.cv .cols{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
-@media(max-width:700px){.cv{padding:28px 22px;font-size:13px}.cv h1{font-size:26px}.cvh{flex-direction:column;align-items:flex-start;gap:14px}.cvp{width:76px;height:76px}.cv ul.two,.cv .cols{grid-template-columns:1fr}.cv .job{flex-wrap:wrap}}
+.cv ul{margin:0;padding-left:16px}.cv li{margin:0 0 3px;break-inside:avoid}
+.cv a{text-decoration:none}
+.cvl{background:var(--cn);color:#fff;margin:34px 0 14px;border-radius:0 46px 46px 0;padding:26px 20px 26px 24px}
+.cvp{display:block;width:100%;aspect-ratio:5/6;height:auto;object-fit:cover;border-radius:16px;margin-bottom:6px}
+.cvl h2{font:700 14px/1.2 Prompt,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:#fff;margin:16px 0 10px;padding-bottom:7px;border-bottom:2px solid #fff;width:92%}
+.cvl li{font-size:11.2px}
+.cvc{list-style:none;padding:0!important}.cvc li{display:flex;gap:10px;align-items:flex-start;margin-bottom:7px;line-height:1.4}
+.cvc i{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:5px;background:#fff;margin-top:-1px}
+.cvc svg{width:12px;height:12px;fill:var(--cn)}
+.cvc a,.cvc span{color:#fff;word-break:break-word}
+.cve{margin-bottom:10px}.cve b{display:block;font-weight:600;font-size:12px;line-height:1.35}.cve b.up{text-transform:uppercase;margin-bottom:4px}
+.cvm{padding:36px 32px 22px 30px;min-width:0;font-size:11.9px;line-height:1.48}
+.cvm h1{font:800 34px/1.05 Prompt,sans-serif;letter-spacing:.03em;text-transform:uppercase;color:var(--cn);margin:6px 0 0}
+.cvr{font:600 13px/1.3 Prompt,sans-serif;letter-spacing:.24em;text-transform:uppercase;color:var(--ct);margin:8px 0 0}
+.cvm h2{font:700 15px/1.2 Prompt,sans-serif;letter-spacing:.13em;text-transform:uppercase;color:var(--cn);margin:15px 0 8px;padding-bottom:6px;border-bottom:2px solid var(--ct);break-after:avoid}
+.cvm p{margin:0 0 4px}.cvm p.ind{text-indent:1.4em}
+.cvm ul.two{display:grid;grid-template-columns:1fr 1fr;column-gap:18px}
+.cvm li::marker{color:var(--cn)}
+.cvj{margin-bottom:8px;break-inside:avoid}
+.cvj .r{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.cvj .r b{font-weight:600;font-size:13px;color:var(--cn)}.cvj .r b:last-child{white-space:nowrap}
+.cvj .co{font-weight:600;color:#3B4650;margin:2px 0 5px;line-height:1.45}.cvj .co span{font-weight:400;color:var(--cm)}
+.pj2 b{font-weight:600;color:var(--cn)}
+@media(max-width:760px){.cv{grid-template-columns:1fr;width:auto;min-height:0}.cvl{margin:0;border-radius:0;padding:24px 20px}.cvp{width:150px}.cvl h2{width:100%}.cvm{padding:26px 20px;order:-1}.cvm h1{font-size:28px}.cvm ul.two{grid-template-columns:1fr}.cvj .r{flex-wrap:wrap}}
 @media print{
- @page{size:A4;margin:13mm 14mm}
+ @page{size:A4;margin:0}
  :root{color-scheme:light!important}html,body{background:#fff!important}
- .cv .blk{break-inside:avoid}.cv .rv,.cv.rv{opacity:1!important;transform:none!important}
  .nav,.tot,#prog,footer,.cvbar,.cvnote,#v-about,#v-projects,#v-case,dialog{display:none!important}
  #v-resume{display:block!important}#v-resume .sec{padding:0!important;margin:0!important}#v-resume .wrap{max-width:none;padding:0}
- .cv{box-shadow:none;border-radius:0;padding:0;max-width:none;animation:none;font-size:10pt}
- .cv h1{font-size:24pt}.cv .ttl{font-size:11.5pt}
+ .cv{width:210mm;min-height:297mm;max-width:none;border-radius:0;box-shadow:none;animation:none}
+ .cv .rv,.cv.rv{opacity:1!important;transform:none!important}
 }
 </style>
 <div id="v-resume" hidden><section class="sec"><div class="wrap cw">
@@ -399,52 +407,53 @@ a{color:inherit}
 <div class="cvact"><a class="bt a" href="Siripim-Mordu-Resume.pdf" download="Siripim-Mordu-Resume.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg><span data-i="cv_dl">Download PDF</span></a></div></div>
 <p class="cvnote" data-i="cv_note">A4 PDF in English, ready to attach to an application.</p>
 <article class="cv" lang="en" aria-label="Résumé">
-<header class="cvh"><img class="cvp" src="avatar.jpg" alt="Siripim Mordu" width="96" height="96"><div class="cvi"><h1>Siripim Mordu</h1><p class="ttl">UX/UI Designer · Enterprise web and mobile systems · Design systems</p>
-<p class="ct"><span>Chiang Mai, Thailand · Open to 100% remote</span><a href="tel:+66934423593">093-442-3593</a><a href="mailto:siripim.morduu@gmail.com">siripim.morduu@gmail.com</a><a href="https://siripimm.github.io/siripim.github.io/">siripimm.github.io/siripim.github.io</a></p></div></header>
-<section><h2>Summary</h2>
-<p>UX/UI Designer with 4 years of experience designing complex business systems: an accounting ERP, dealer management systems for Mitsubishi Motors and Hino truck dealers, an HRIS and company portals. Sole designer on 15+ web, mobile and tablet products for companies in the Saha Pathanapibul Group and their clients.</p>
-<p>I take each product from requirements to release: analyse requirements with SA and BC teams or clients, map flows, wireframe, build the design system, prototype in Figma and hand off to developers. A Computer Science background lets me write front-end code (HTML, SCSS, Angular) alongside the dev team. ISO/IEC 29110 certified, and I use AI tools (Figma Make, ChatGPT, Claude) to prototype and iterate faster.</p></section>
-<section><h2>Core skills</h2><ul class="two">
-<li><strong>UX:</strong> requirement analysis, user flows, information architecture, wireframing, role-based and approval flows, legacy system reviews</li>
-<li><strong>UI:</strong> design systems and component libraries, data-heavy dashboards and forms, responsive web, mobile and tablet apps, light and dark themes</li>
-<li><strong>Prototyping and handoff:</strong> interactive Figma prototypes, annotated specs, developer handoff, design QA</li>
-<li><strong>Front-end:</strong> HTML, SCSS, Angular, WordPress</li>
-<li><strong>AI-assisted design:</strong> Figma Make, ChatGPT, Claude</li>
-<li><strong>Process:</strong> ISO/IEC 29110 software lifecycle, working with SA, BC and development teams</li></ul></section>
-<section><h2>Work experience</h2>
-<div class="job"><b>UX/UI Designer, Saha Pathanapibul Group, Bangkok</b><span>Nov 2022 – Present</span></div>
-<p class="cvs">Always Pioneering Innovation Co., Ltd. (API), Apr 2025 – Present · Chokchaipibul Co.,Ltd., Nov 2022 – Mar 2025 (moved to API with full tenure and the same role when the group opened the new company)</p>
-<ul>
-<li>Sole UX/UI designer for 15+ products: an accounting ERP, dealer management systems for Mitsubishi Motors Thailand, Mitsubishi Motors Cambodia and Hino truck dealers, HRIS, company portals, legal case management and single sign-on.</li>
-<li>Analyse requirements gathered by SA and BC teams, or directly with clients, and turn them into user flows, wireframes, high-fidelity UI and clickable prototypes.</li>
-<li>Build and maintain Figma component libraries, including a 600+ variant library for the ERP (inputs, date and time pickers, dropdowns, buttons, navigation, icons) and a Bootstrap-based design system shared across products.</li>
-<li>Design screens to match development tickets, so developers build each module directly from Figma.</li>
-<li>Help developers implement the UI in HTML, Angular and SCSS, and check the built screens against the design.</li>
-<li>Designed and built the company website on WordPress.</li></ul>
-<div class="blk"><div class="job"><b>Intern, Sapphire Research and Development Co., Ltd.</b><span>May – Jun 2021</span></div>
-<p class="cvs">Software tester, UX/UI and graphic design</p>
-<ul><li>Designed the UI of a personnel data warehouse for the Institute of Community Colleges, a 4-page brochure and process infographics for the Office of the Teacher Civil Service and Educational Personnel Commission (OTEPC), and a restaurant logo, and tested software.</li></ul></div></section>
-<section><h2>Selected projects</h2><ul class="proj">
-<li><strong>ERP Account, cloud accounting system.</strong> 16 modules end to end, from sales and purchasing to payroll, fixed assets and the general ledger; executive dashboard with pending approvals, monthly summary, sales-versus-expense chart and receivables aging.</li>
-<li><strong>MMTH, dealer system for Mitsubishi Motors Thailand.</strong> Reviewed the legacy system (4-level hover menus that break on touch screens); redesigned the Job to Do workspace with table, grid and Kanban views, role-based status flows, drag-and-drop with approval dialogs and pinned menus; designed an AI Assistant chat.</li>
-<li><strong>New DMS, dealer system for Hino truck dealers.</strong> 45+ functions mapped one-to-one to development tickets: CRM, vehicle sales, stock, purchasing, receivables, payables and general ledger.</li>
-<li><strong>Mitsubishi Motors Cambodia, sales (mobile) and service (tablet) apps.</strong> Wireframes, screen specs with screen IDs, redesigned screens and prototypes for showroom sales and service check-in.</li>
-<li><strong>API Work, Scrum and Kanban platform.</strong> 8 user areas from members to executives and PMO: backlog, sprint capacity, burndown, releases and roadmap, in light and dark mode, plus a mobile app.</li>
-<li><strong>HR and employee services.</strong> HRIS (user and admin), e-Card digital business cards, Single Sign-On for web and mobile, and API Portal, a link hub with role-based permissions and per-user access checks.</li>
-<li><strong>Saha Pathanapibul (SPC) projects.</strong> MY SPC intranet, SPC Legal case and contract management, Meeting Room Booking, SPC Digital Name Card and GREEN PLEASE.</li></ul></section>
-<section class="cols"><div><h2>Education</h2>
-<div class="job"><b>B.Sc. Computer Science</b><span>2018 – 2022</span></div>
-<p class="cvs">Faculty of Science, Maejo University, Chiang Mai</p>
-<p>Graduation project: a peer-assessment web app (Vue.js), published and presented as a poster at the 3rd National Conference on Science, Technology and Innovation, March 2022.</p></div>
-<div><h2>Certificates</h2><ul>
-<li><strong>Google UX Design Professional Certificate</strong>, Coursera, 2023</li>
-<li><strong>ISO/IEC 29110</strong>, Software and Systems Design with UX/UI</li>
-<li><strong>AR, VR, MR and 3D for product and service design</strong>, depa × KMITL, 2022</li></ul></div></section>
-<section><h2>Tools and languages</h2><ul class="two">
-<li><strong>Design:</strong> Figma (components, variants, auto layout, prototyping), Figma Make</li>
-<li><strong>Development:</strong> HTML, SCSS, Angular, WordPress</li>
-<li><strong>AI:</strong> ChatGPT, Claude</li>
-<li><strong>Languages:</strong> Thai (native), English</li></ul></section>
+<aside class="cvl">
+<img class="cvp" src="cv-photo.jpg" alt="Siripim Mordu" width="480" height="600">
+<h2>Contact</h2>
+<ul class="cvc">
+<li><i><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></i><a href="tel:+66934423593">093-442-3593</a></li>
+<li><i><svg viewBox="0 0 24 24"><path d="M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zm0 2v.4l8 5 8-5V7z"/></svg></i><a href="mailto:siripim.morduu@gmail.com">siripim.morduu@gmail.com</a></li>
+<li><i><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg></i><span>Chiang Mai, Thailand<br>Open to 100% remote</span></li>
+<li><i><svg viewBox="0 0 24 24"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l3.4-3.4a1 1 0 1 1 1.4 1.4L12 13.4a1 1 0 0 1-1.4 0zM8.5 19.5a4.5 4.5 0 0 1-3.2-7.7l2.1-2.1a1 1 0 1 1 1.4 1.4l-2.1 2.1a2.5 2.5 0 0 0 3.5 3.5l2.1-2.1a1 1 0 0 1 1.4 1.4l-2.1 2.1a4.5 4.5 0 0 1-3.1 1.3zm8-6a1 1 0 0 1-.7-1.7l2.1-2.1a2.5 2.5 0 0 0-3.5-3.5l-2.1 2.1a1 1 0 1 1-1.4-1.4L13 4.8a4.5 4.5 0 0 1 6.4 6.4l-2.1 2.1a1 1 0 0 1-.8.2z"/></svg></i><a href="https://siripimm.github.io/siripim.github.io/">siripimm.github.io/<br>siripim.github.io</a></li>
+</ul>
+<h2>Education</h2>
+<div class="cve"><b>2018 – 2022</b><b class="up">Maejo University</b><ul><li>B.Sc. Computer Science</li><li>Faculty of Science</li></ul></div>
+<div class="cve"><b>2015 – 2017</b><b class="up">Yupparaj Wittayalai School</b><ul><li>High School</li><li>Math–Science Program</li></ul></div>
+<h2>Certificates</h2>
+<ul><li>Google UX Design Professional Certificate, 2023</li><li>ISO/IEC 29110 Software and Systems Design with UX/UI</li><li>AR, VR, MR and 3D for Product and Service Design, depa × KMITL, 2022</li></ul>
+<h2>Tools</h2>
+<ul><li>Figma, Figma Make</li><li>HTML, SCSS, Angular</li><li>WordPress</li><li>ChatGPT, Claude</li></ul>
+<h2>Languages</h2>
+<ul><li>Thai (native)</li><li>English</li></ul>
+</aside>
+<div class="cvm">
+<h1>Siripim Mordu</h1><p class="cvr">UX/UI Designer</p>
+<h2>Summary</h2>
+<p class="ind">UX/UI Designer with 4 years of experience designing complex business systems: an accounting ERP, dealer management systems for Mitsubishi Motors and Hino truck dealers, an HRIS and company portals. Sole designer on 15+ web, mobile and tablet products in the Saha Pathanapibul Group.</p>
+<p class="ind">I take each product from requirements to release: requirement analysis, user flows, wireframes, design systems, Figma prototypes and developer handoff. A Computer Science background lets me write front-end code with the dev team, and I use AI tools to prototype faster.</p>
+<h2>Core skills</h2>
+<ul class="two"><li>Requirement analysis</li><li>Design systems and components</li><li>User flows and information architecture</li><li>Dashboards and data-heavy forms</li><li>Wireframes and Figma prototypes</li><li>Web, mobile and tablet UI</li><li>Role-based and approval flows</li><li>Developer handoff and design QA</li></ul>
+<h2>Experience</h2>
+<div class="cvj"><div class="r"><b>UX/UI Designer</b><b>Nov 2022 – Present</b></div>
+<p class="co">Always Pioneering Innovation Co., Ltd. <span>Apr 2025 – Present</span><br>Chokchaipibul Co.,Ltd. <span>Nov 2022 – Mar 2025</span><br><span>Saha Pathanapibul Group, Bangkok</span></p>
+<ul><li>Sole designer for 15+ products: an ERP, dealer systems for Mitsubishi Motors and Hino dealers, HRIS, portals and legal case management.</li>
+<li>Turn requirements from SA and BC teams or clients into user flows, wireframes, UI and clickable Figma prototypes.</li>
+<li>Build Figma component libraries, including a 600+ variant library for the ERP and a Bootstrap-based design system.</li>
+<li>Map screens to development tickets, help developers in HTML, Angular and SCSS, and check builds against the design.</li>
+<li>Designed and built the company website on WordPress.</li></ul></div>
+<div class="cvj"><div class="r"><b>Intern, Software Tester and UX/UI</b><b>May – Jun 2021</b></div>
+<p class="co">Sapphire Research and Development Co., Ltd.</p>
+<ul><li>Designed a personnel data warehouse UI, a brochure and infographics for OTEPC and a restaurant logo, and tested software.</li></ul></div>
+<h2>Selected projects</h2>
+<ul class="pj2">
+<li><b>ERP Account:</b> cloud accounting system, 16 modules and an executive dashboard.</li>
+<li><b>MMTH:</b> Mitsubishi Motors Thailand dealer system; Job to Do in table, grid and Kanban views, role-based flows and an AI Assistant.</li>
+<li><b>New DMS:</b> Hino dealer system, 45+ functions mapped to development tickets.</li>
+<li><b>Mitsubishi Motors Cambodia:</b> sales app on mobile and service app on tablet.</li>
+<li><b>API Work:</b> Scrum and Kanban platform for 8 user areas, in light and dark mode.</li>
+<li><b>HR services:</b> HRIS, e-Card, Single Sign-On and API Portal with role-based access.</li>
+<li><b>SPC:</b> MY SPC intranet, SPC Legal, Meeting Room Booking and GREEN PLEASE.</li></ul>
+</div>
 </article>
 </div></section></div>
 </main>
